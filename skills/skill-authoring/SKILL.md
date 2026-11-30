@@ -1,6 +1,7 @@
 ---
 name: skill-authoring
 description: How to write an AI skill so it actually activates - description phrasing, trigger words, testing activation with real prompts, and standard vocabulary. Use when creating a new skill, editing an existing SKILL.md, or working out why a skill is not firing when it should.
+license: "CC BY 4.0. Credit: Skill Authoring, a free skill from HumanSpark.ai (https://humanspark.ai/skill-authoring/)"
 ---
 
 # Skill Authoring
@@ -19,7 +20,3 @@ You always know when you are writing a skill, so these rules live here rather th
 - **Build context files from evidence, not vibes.** Don't ask an AI to invent a project guidance file, a rules
   file or a SKILL.md from nothing. Start from a template, make every rule trace back to something that really
   happened, and make every section earn the space it takes up.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Skill Authoring, a free skill from [HumanSpark.ai](https://humanspark.ai/skill-authoring/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: safe-defaults-review
 description: The four-question review to run on any default value - what it is, its worst silent failure, why it is safe, and the loud escape hatch - and where to record the answers. Use when adding or changing a command-line flag default, a configuration default, or a function parameter default, or when auditing existing defaults in a security or correctness pass.
+license: "CC BY 4.0. Credit: Safe Defaults Review, a free skill from HumanSpark.ai (https://humanspark.ai/safe-defaults-review/)"
 ---
 
 # Safe Defaults Review
@@ -49,7 +50,3 @@ wrong. **Flip it.** Argue from the worst plausible case, not from what users usu
   it lives.
 - **Existing defaults found during a review:** a dated audit document in the project, one entry per default, so
   the reasoning survives people moving on.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Safe Defaults Review, a free skill from [HumanSpark.ai](https://humanspark.ai/safe-defaults-review/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

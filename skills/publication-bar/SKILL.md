@@ -1,6 +1,7 @@
 ---
 name: publication-bar
 description: The quality bar for anything published under your name - a whitepaper, book, proposal, client report, deck or one-pager - with ten criteria and the check that proves each one. Use before calling a document ready, finished, publish-ready or "good to go", before sending a build to someone for sign-off, and when the user says "does it meet the bar", "is this ready", "partner-ready", "would a partner be embarrassed by this", "does this look professional", "what's left before we publish" or "what else should we check". Use it even when only one part (layout, writing, facts) is being worked on, so the other parts are not silently skipped.
+license: "CC BY 4.0. Credit: The Publication Bar, a free skill from HumanSpark.ai (https://humanspark.ai/publication-bar/)"
 ---
 
 # The Publication Bar
@@ -54,7 +55,3 @@ is undone by the next edit. Settle criteria 3 to 9, then check 1, 2 and 10 on th
 
 The author is the judge. List each criterion as PASSED (with its evidence), FINDINGS, or UNVERIFIED (with the
 reason). Never fold an unverified criterion into "ready".
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: The Publication Bar, a free skill from [HumanSpark.ai](https://humanspark.ai/publication-bar/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

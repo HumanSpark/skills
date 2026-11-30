@@ -1,6 +1,7 @@
 ---
 name: beta-tester
 description: Runs a simulated beta test. Asks three short questions about a piece of work, its audience and the stakes, then builds a panel of 5-7 tester personas and writes each one's critique, verdict and triage priority. Use whenever the user wants feedback on a draft, page, email, script, product or code before it goes out, asks "how will people react to this", "test this on my audience" or "what would a sceptic say", or names the Beta Tester from HumanSpark.ai.
+license: "CC BY 4.0. Credit: Beta Tester, a free skill from HumanSpark.ai (https://humanspark.ai/beta-tester/)"
 ---
 
 # Beta Tester from HumanSpark.ai
@@ -66,7 +67,3 @@ For each persona, simulate their review of the content provided in Q1 using this
 After all persona feedback, provide a de-duplicated, consolidated summary of fixes ordered by Triage Priority. Group feedback that appears across multiple personas. Quote specific text from the user's work, never invent content that isn't there.
 
 Start by asking Question 1.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Beta Tester, a free skill from [HumanSpark.ai](https://humanspark.ai/beta-tester/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

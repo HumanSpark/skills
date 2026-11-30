@@ -1,6 +1,7 @@
 ---
 name: hell-yeah-validator
 description: Simulates your target audience's gut-level emotional reaction to a product name, headline, tagline, title, or value proposition on a Hell Yeah / Meh / Ew scale. Reveals why ideas land or fall flat so you can refine before shipping. Use whenever you need to test an idea, name, headline or offer, or when someone asks "would this resonate", "does this land", "test this name on me", "would people say hell yeah to this" or "validate this concept".
+license: "CC BY 4.0. Credit: Hell Yeah Idea Validator, a free skill from HumanSpark.ai (https://humanspark.ai/hell-yeah-validator/)"
 ---
 
 # Hell Yeah Idea Validator from HumanSpark.ai
@@ -88,7 +89,3 @@ End with a brief summary:
 This simulates audience reaction, not market research. It's based on patterns of what resonates, not on actual market data or customer interviews. If an idea passes Hell Yeah, test it with real audience members before committing. It catches obvious misses and weak spots, not subtle gaps in positioning.
 
 Also, it's only as good as the persona you give it. Vague audience = vague feedback. The more specific you are about who this is for and what they care about, the sharper the reactions.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Hell Yeah Idea Validator, a free skill from [HumanSpark.ai](https://humanspark.ai/hell-yeah-validator/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

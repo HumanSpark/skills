@@ -1,6 +1,7 @@
 ---
 name: book-blurb-writer
 description: Write your back cover copy, Amazon description, or short blurb that sells your book. Interviews you for the five things a blurb must carry - reader, problem, transformation, angle, authority - then writes to the format's constraints and job. Never invents endorsements, reviews or credentials. Use whenever you need a book description, back cover copy, short blurb, or ebook description.
+license: "CC BY 4.0. Credit: Book Blurb Writer, a free skill from HumanSpark.ai (https://humanspark.ai/book-blurb-writer/)"
 ---
 
 # Book Blurb Writer from HumanSpark.ai
@@ -81,7 +82,3 @@ Every template comes from real conversations with 100+ growing teams. You'll see
 One page. Clarity. No more invisible expectations.
 
 ---
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Book Blurb Writer, a free skill from [HumanSpark.ai](https://humanspark.ai/book-blurb-writer/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: performance-pass
 description: Find and land 80:20 performance wins - big speed-ups from small changes - and prove them safe. Use when anything is slow, times out or "takes ages"; when a request, query, import, sync or page feels sluggish; when the user says "speed this up", "why is this slow", "performance", "profile it" or "latency"; when finishing a feature on an interactive path; and for a periodic performance check on an active service. Carries the measure, profile, fix and prove loop, the equivalence proof that makes an optimisation safe, and the baseline record that makes the next pass cheap.
+license: "CC BY 4.0. Credit: Performance Pass, a free skill from HumanSpark.ai (https://humanspark.ai/performance-pass/)"
 ---
 
 # Performance Pass
@@ -91,7 +92,3 @@ Running it across 8 workers, grouped by file, took under 210 seconds, with no te
   but quote latency from live.
 - **The first call after a restart is not representative,** and neither is a warm repeat. Report both cold and warm.
 - **Don't trust a profile of the wrong process.** Profiling a command-line wrapper shows you the wrapper.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Performance Pass, a free skill from [HumanSpark.ai](https://humanspark.ai/performance-pass/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

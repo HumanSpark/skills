@@ -1,6 +1,7 @@
 ---
 name: scout
 description: Run a Scout - a small research team led by an orchestrator that splits an investigation into questions, sends researcher sub-agents after primary sources, has the key claims re-checked by a separate verifier, and returns one sourced report with what it means for your project. Use when the user says "scout", "scout this", "send a scout", "research team", "investigate this", "is this real", or hands over a link, release post, paper or claim to check. Needs an agent that can run sub-agents in parallel, such as Claude Code. Runs read-only and in the background, so it never blocks the main work.
+license: "CC BY 4.0. Credit: Scout, a free skill from HumanSpark.ai (https://humanspark.ai/scout/)"
 ---
 
 # Scout
@@ -81,7 +82,3 @@ project's `docs/SCOUT.md` says, or by default at `docs/scout/<YYYY-MM-DD>-<slug>
 
 The main session reads the report and tells the user the plain-English part, plus anything that needs their
 decision. It copies the lead's lessons into the project's `docs/SCOUT.md`, so the next Scout starts smarter.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Scout, a free skill from [HumanSpark.ai](https://humanspark.ai/scout/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: writing-editor
 description: Edit a draft so it sounds like a person wrote it - strip AI tells, tighten the rhythm, and keep the author's meaning and register - then show exactly what changed and why. Comes with a short starter rule set you can replace with your own voice notes. Use when the user asks to edit, tighten or proofread writing, "strip the AI out of this", "make this sound human", "does this sound like me", or wants a style check on a blog post, email, LinkedIn post or report.
+license: "CC BY 4.0. Credit: Writing Editor, a free skill from HumanSpark.ai (https://humanspark.ai/writing-editor/)"
 ---
 
 # Writing Editor
@@ -53,7 +54,3 @@ One line per meaningful change, so the author can accept or reject each. Never m
 - Never invent facts, figures, quotes or examples to make a sentence land better.
 - If the draft is already good, say so and make fewer changes. Padding the list of issues to look thorough is its
   own failure.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Writing Editor, a free skill from [HumanSpark.ai](https://humanspark.ai/writing-editor/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

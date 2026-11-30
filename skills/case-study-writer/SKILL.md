@@ -1,6 +1,7 @@
 ---
 name: case-study-writer
 description: Draft case studies from interviews. Keeps client claims accurate, flags missing proof, avoids invented results. Use whenever you need to shape an interview into a case study, write a client success story, or turn a testimonial into a structured narrative.
+license: "CC BY 4.0. Credit: Case Study Writer, a free skill from HumanSpark.ai (https://humanspark.ai/case-study-writer/)"
 ---
 
 # Case Study Writer from HumanSpark.ai
@@ -86,7 +87,3 @@ Notice: the numbers are precise, the quote is exact, the missing piece is flagge
 Your sources may be confidential - client meetings, internal emails, project reports. Check your AI account's privacy policy before you upload anything, especially if the client is named. The Golden Rule here is: if you wouldn't want it in a public database, don't upload it.
 
 ---
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Case Study Writer, a free skill from [HumanSpark.ai](https://humanspark.ai/case-study-writer/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

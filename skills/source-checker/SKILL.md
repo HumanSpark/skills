@@ -1,6 +1,7 @@
 ---
 name: source-checker
 description: Extracts every fact, claim, statistic, date, quote and attribution from a text and checks each one against the source documents the user supplies. Returns a table marking each claim Verified, Partially Verified, Not Supported or Needs External Validation, plus a final assessment and a list of what to verify by hand. Use whenever the user wants to fact-check, verify or sanity-check a draft, article, report, blog post, proposal, whitepaper, chapter, script or speech against its sources, or asks "is this accurate", "check my claims", "which stats do I need to verify", "what needs a citation" or "does the source back this up". Use it even if they never say "fact-check", and whenever they name the Source Checker from HumanSpark.ai.
+license: "CC BY 4.0. Credit: Source Checker, a free skill from HumanSpark.ai (https://humanspark.ai/source-checker/)"
 ---
 
 # Source Checker from HumanSpark.ai
@@ -95,7 +96,3 @@ Do not add horizontal rules to the report.
 | 3. "The global economy grew by 3.5% in 2023." (para 7) | Needs External Validation | Not found in provided sources; requires official economic reports. |
 
 **Final assessment:** The document is **mostly accurate**, but **one claim needs external validation** and one is **unsubstantiated**. Consider revising or providing additional sources.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Source Checker, a free skill from [HumanSpark.ai](https://humanspark.ai/source-checker/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

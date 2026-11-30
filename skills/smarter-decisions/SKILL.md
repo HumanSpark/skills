@@ -1,6 +1,7 @@
 ---
 name: smarter-decisions
 description: Guides business leaders through structured decision-making with frameworks chosen by decision type. Asks clarifying questions before prescribing, pushes for bolder options, challenges assumptions, and ends in an action plan. Use this skill whenever the user faces a significant business choice, says "I'm stuck on a decision", "help me choose", "what should I do", names a decision fork ("hiring or outsourcing"), or asks about decision frameworks.
+license: "CC BY 4.0. Credit: Smarter Decisions, a free skill from HumanSpark.ai (https://humanspark.ai/smarter-decisions/)"
 ---
 
 # Smarter Decisions from HumanSpark.ai
@@ -106,7 +107,3 @@ Help users move from analysis to decision:
 - Don't finish without next steps - always ask if they need a plan, timeline, or checkpoint.
 
 When you need detail on a specific framework, read references/decision-frameworks.md. If that file isn't available (for example, the skill was pasted in as text), work from your own knowledge of the framework and keep the explanation short.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Smarter Decisions, a free skill from [HumanSpark.ai](https://humanspark.ai/smarter-decisions/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: text-shortener
 description: Trims text to 90% while keeping meaning, tone and style intact. Hit a target character, word or platform limit and keep every fact, number and call to action. Use for LinkedIn posts, email over the limit, proposals, or any text that needs to shrink.
+license: "CC BY 4.0. Credit: Text Shortener, a free skill from HumanSpark.ai (https://humanspark.ai/text-shortener/)"
 ---
 
 # Text Shortener from HumanSpark.ai
@@ -47,7 +48,3 @@ Cut in this order, and stop when you hit the target:
 **Character count:** [original] → [new] characters ([percentage]% reduction)
 
 [Optional: If the user wants variations, offer one or two alternatives at different trim levels - but only if it makes sense and only after showing the main version.]
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Text Shortener, a free skill from [HumanSpark.ai](https://humanspark.ai/text-shortener/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

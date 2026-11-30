@@ -1,6 +1,7 @@
 ---
 name: comparison-integrity
 description: How to run an honest comparison, benchmark, bake-off or selection between several options - name the axis, count the options truthfully, and try the candidates cheaply before building anything. Use when comparing options, benchmarking engines or models, evaluating alternatives, choosing between libraries or providers, or when a request says "compare X approaches", "which of these is best" or "evaluate these options". Also use before adopting a new tool, model or dependency where several candidates exist and most will lose.
+license: "CC BY 4.0. Credit: Comparison Integrity, a free skill from HumanSpark.ai (https://humanspark.ai/comparison-integrity/)"
 ---
 
 # Comparison Integrity
@@ -43,7 +44,3 @@ well-formed output of the right length and format can still be empty.
 **The failure this prevents:** a speech engine returned "success" and a well-formed 47-second audio file that was
 pure background hiss. Two of the proposed safeguards, automatic transcription scoring and loudness levelling,
 would both have scored it higher. Only measuring the actual sound level told the truth.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Comparison Integrity, a free skill from [HumanSpark.ai](https://humanspark.ai/comparison-integrity/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

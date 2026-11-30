@@ -37,6 +37,10 @@ More about these skills: https://humanspark.ai/resources/#skills
 
 **Other assistants.** Upload the zip wherever your assistant takes skills (in ChatGPT, skills are on business plans). If it has no skills feature, paste the contents of `SKILL.md` into its custom instructions or a project's instructions.
 
+## No credits in your conversations
+
+Several of these skills started as custom GPTs in the ChatGPT GPT Store. People ran them on our account there, so a short HumanSpark.ai credit in the reply seemed fair. An installed skill runs in your own setup, so these skills never add a credit to your conversations. The licence and credit sit in each `SKILL.md` header instead.
+
 ## This repository
 
 Published from HumanSpark's own source and updated from it. Changes made here directly are overwritten.

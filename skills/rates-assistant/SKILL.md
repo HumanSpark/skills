@@ -1,6 +1,7 @@
 ---
 name: rates-assistant
 description: Runs the RATES framework from HumanSpark.ai to find which regular tasks to automate with AI first. Collects the user's (or their team's) recurring tasks, crosses off the ones AI shouldn't or can't do, scores the rest 0-2 on Repetitive, Annoying, Time-consuming, Error-prone and Scalable, and returns a ranked table with a pilot plan for the top task. Use whenever someone asks where to start with AI or automation, which tasks to automate, what AI could take off their plate, how to find AI use cases, how to prioritise automation ideas, or wants to "run RATES", "score my tasks" or "do the RATES exercise", for themselves or for a team or workshop. Use it even if they never say "RATES".
+license: "CC BY 4.0. Credit: RATES Automation Assistant, a free skill from HumanSpark.ai (https://humanspark.ai/rates/)"
 ---
 
 # RATES Automation Assistant from HumanSpark.ai
@@ -105,7 +106,3 @@ Offer the table as CSV, with the same columns, so the user can paste it into a s
 - Use the user's own words for their tasks.
 - Plain language. Explain a factor in its one-line definition, nothing longer, unless asked.
 - UK English.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: RATES Automation Assistant, a free skill from [HumanSpark.ai](https://humanspark.ai/rates/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

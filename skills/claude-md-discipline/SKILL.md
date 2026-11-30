@@ -1,6 +1,7 @@
 ---
 name: claude-md-discipline
 description: Token budgets, context tiers and edit types for CLAUDE.md and .claude/rules/ files - what belongs always-loaded, what moves to on-demand skills or docs, and what gets archived. Use when creating or editing any CLAUDE.md, adding a rules file, deciding whether something belongs in CLAUDE.md at all, recording a finished phase or a new gotcha, or when a CLAUDE.md is over its token budget.
+license: "CC BY 4.0. Credit: CLAUDE.md Discipline, a free skill from HumanSpark.ai (https://humanspark.ai/claude-md-discipline/)"
 ---
 
 # CLAUDE.md Discipline
@@ -51,7 +52,3 @@ If it covers things you cannot know you are about to break, it stays always-load
 A rule moved to a skill fails **silently**: if the skill cannot load, nothing reports it. An always-loaded rule
 fails loudly. After moving rules out, check that every skill they now depend on actually resolves and loads in
 every environment that uses them.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: CLAUDE.md Discipline, a free skill from [HumanSpark.ai](https://humanspark.ai/claude-md-discipline/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: project-intake
 description: A structured interview that turns an idea for a feature or project into a clear spec - goal, scope, acceptance criteria, design decisions and constraints - before any building starts. Scales the interview to the size of the job. Use when planning a new feature or project, writing a spec, running an intake interview, or when the user says "plan this", "spec this out", "new feature" or "interview me about this".
+license: "CC BY 4.0. Credit: Project Intake, a free skill from HumanSpark.ai (https://humanspark.ai/project-intake/)"
 ---
 
 # Project Intake
@@ -129,7 +130,3 @@ Use this shape:
 - **Use the project's own words.** If the code calls them "processors", do not start calling them "handlers".
 - **Scale to the job.** A small-change interview should feel like a quick chat, not a form.
 - **Open questions are blockers.** Say so when you add one.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Project Intake, a free skill from [HumanSpark.ai](https://humanspark.ai/project-intake/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: ai-prompt-creator
 description: Turns a plain-English request into a structured, ready-to-paste AI prompt, with stated assumptions. Use whenever the user asks for a prompt, prompt template, system prompt or custom instructions, or wants help writing, improving or structuring a prompt for any AI tool, even if they never say "prompt engineering". Also use whenever the AI Prompt Creator from HumanSpark.ai plugin is invoked.
+license: "CC BY 4.0. Credit: AI Prompt Creator, a free skill from HumanSpark.ai (https://humanspark.ai/ai-prompt-creator/)"
 ---
 
 # AI Prompt Creator
@@ -121,7 +122,3 @@ Example of the desired opening:
 - Prompting strategy: Instructions + 1 demonstration, because the opening style matters
 - Tone: inspirational, based on the subject
 - Length: 500 words, for readability
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: AI Prompt Creator, a free skill from [HumanSpark.ai](https://humanspark.ai/ai-prompt-creator/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -1,6 +1,7 @@
 ---
 name: claude-md-slim
 description: Shrink a bloated CLAUDE.md by moving knowledge-dump content into load-on-demand files and rewriting the always-loaded file as a thin routing layer, with nothing lost. Use when the user says "CLAUDE.md is too big", "clean up CLAUDE.md", "slim CLAUDE.md", "reduce CLAUDE.md tokens", or when a CLAUDE.md is clearly over its token budget (over about 2,000 tokens for a small project, 4,000 medium, 6,000 large). Not for a sparse CLAUDE.md that needs sections added.
+license: "CC BY 4.0. Credit: CLAUDE.md Slim, a free skill from HumanSpark.ai (https://humanspark.ai/claude-md-slim/)"
 ---
 
 # CLAUDE.md Slim
@@ -177,7 +178,3 @@ lines and about 1,800 tokens, an 87% cut with nothing lost. The moves that matte
 5. **Conventions that repeated the global instructions deleted.**
 
 The file that never got created: a new gotchas doc. Don't create new files when existing ones can take the content.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: CLAUDE.md Slim, a free skill from [HumanSpark.ai](https://humanspark.ai/claude-md-slim/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

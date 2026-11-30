@@ -1,6 +1,7 @@
 ---
 name: proposal-craft
 description: Rules for writing or editing any document that goes out under your name - proposals, engagement letters, pitch decks, client reports, whitepapers. Covers the shape of a proposal that confirms a conversation (what we agreed, three cumulative options with a recommendation, fixed fees, a guarantee, one next step), how to handle names of decision-makers versus names in the findings, the knock-on check when a role or contact changes, writing up completed work at full size, and the hard rule that prose the user supplies is transcribed, not edited. Use before drafting a proposal, before changing a single word of client-facing copy, and when moving a supplied draft onto a template.
+license: "CC BY 4.0. Credit: Proposal Craft, a free skill from HumanSpark.ai (https://humanspark.ai/proposal-craft/)"
 ---
 
 # Proposal Craft
@@ -151,7 +152,3 @@ client's email), and one line on who will read it. It lists, never rewrites:
 5. the one line the client is most likely to push back on, and why.
 
 Read the list before the review call or the video.
-
-## Licence
-
-Free to use, share and adapt under CC BY 4.0. Credit: Proposal Craft, a free skill from [HumanSpark.ai](https://humanspark.ai/proposal-craft/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.
