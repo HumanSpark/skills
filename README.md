@@ -14,6 +14,17 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [Text Shortener](skills/text-shortener/) | [https://humanspark.ai/text-shortener/](https://humanspark.ai/text-shortener/) |
 | [RATES Automation Assistant](skills/rates-assistant/) | [https://humanspark.ai/rates/](https://humanspark.ai/rates/) |
 | [Scout](skills/scout/) | [https://humanspark.ai/scout/](https://humanspark.ai/scout/) |
+| [Three-Voice Review](skills/three-voice-review/) | [https://humanspark.ai/three-voice-review/](https://humanspark.ai/three-voice-review/) |
+| [Proposal Craft](skills/proposal-craft/) | [https://humanspark.ai/proposal-craft/](https://humanspark.ai/proposal-craft/) |
+| [The Publication Bar](skills/publication-bar/) | [https://humanspark.ai/publication-bar/](https://humanspark.ai/publication-bar/) |
+| [Project Intake](skills/project-intake/) | [https://humanspark.ai/project-intake/](https://humanspark.ai/project-intake/) |
+| [Writing Editor](skills/writing-editor/) | [https://humanspark.ai/writing-editor/](https://humanspark.ai/writing-editor/) |
+| [Performance Pass](skills/performance-pass/) | [https://humanspark.ai/performance-pass/](https://humanspark.ai/performance-pass/) |
+| [Comparison Integrity](skills/comparison-integrity/) | [https://humanspark.ai/comparison-integrity/](https://humanspark.ai/comparison-integrity/) |
+| [Safe Defaults Review](skills/safe-defaults-review/) | [https://humanspark.ai/safe-defaults-review/](https://humanspark.ai/safe-defaults-review/) |
+| [Skill Authoring](skills/skill-authoring/) | [https://humanspark.ai/skill-authoring/](https://humanspark.ai/skill-authoring/) |
+| [CLAUDE.md Discipline](skills/claude-md-discipline/) | [https://humanspark.ai/claude-md-discipline/](https://humanspark.ai/claude-md-discipline/) |
+| [CLAUDE.md Slim](skills/claude-md-slim/) | [https://humanspark.ai/claude-md-slim/](https://humanspark.ai/claude-md-slim/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 
