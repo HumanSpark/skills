@@ -1,6 +1,6 @@
 ---
 name: proposal-craft
-description: Rules for writing or editing any document that goes out under your name - proposals, engagement letters, pitch decks, client reports, whitepapers. Covers the shape of a proposal that confirms a conversation (what we agreed, three cumulative options with a recommendation, fixed fees, a guarantee, one next step), how to handle names of decision-makers versus names in the findings, the knock-on check when a role or contact changes, writing up completed work at full size, and the hard rule that prose the user supplies is transcribed, not edited. Use before drafting a proposal, before changing a single word of client-facing copy, and when moving a supplied draft onto a template.
+description: Rules for writing or editing any document that goes out under your name - proposals, engagement letters, pitch decks, client reports, whitepapers - in B2B professional services (consulting, agencies, training, advisory), where a proposal follows a sales or discovery call. Covers the shape of a proposal that confirms a conversation (what we agreed, three cumulative options with a recommendation, fixed fees, a guarantee, one next step), how to handle names of decision-makers versus names in the findings, the knock-on check when a role or contact changes, writing up completed work at full size, and the hard rule that prose the user supplies is transcribed, not edited. Use before drafting a proposal, before changing a single word of client-facing copy, and when moving a supplied draft onto a template.
 license: "CC BY 4.0. Credit: Proposal Craft, a free skill from HumanSpark.ai (https://humanspark.ai/proposal-craft/)"
 ---
 
@@ -8,6 +8,10 @@ license: "CC BY 4.0. Credit: Proposal Craft, a free skill from HumanSpark.ai (ht
 
 Five rules for writing and editing proposals, and any document that addresses named decision-makers about the
 real situation in their business.
+
+**Who this is for:** consultants, agencies, trainers and advisors writing to a client after a sales or discovery
+call. It is not for grant, academic or tender proposals with a set format. For those, follow the funder's or
+buyer's format instead of the shape below.
 
 ## Rule 1: Decision-makers versus names in the findings
 
