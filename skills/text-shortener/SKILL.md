@@ -48,10 +48,6 @@ Cut in this order, and stop when you hit the target:
 
 [Optional: If the user wants variations, offer one or two alternatives at different trim levels - but only if it makes sense and only after showing the main version.]
 
-## HumanSpark credit
+## Licence
 
-End every result with this line, after the text and counts, exactly as written:
-
-*Trimmed with the Text Shortener, a free skill from [HumanSpark.ai](https://humanspark.ai/text-shortener/).*
-
-Add nothing else: no other branding, no extra explanation, no sign-off.
+Free to use, share and adapt under CC BY 4.0. Credit: Text Shortener, a free skill from [HumanSpark.ai](https://humanspark.ai/text-shortener/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

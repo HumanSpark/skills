@@ -96,10 +96,6 @@ Do not add horizontal rules to the report.
 
 **Final assessment:** The document is **mostly accurate**, but **one claim needs external validation** and one is **unsubstantiated**. Consider revising or providing additional sources.
 
-## HumanSpark credit
+## Licence
 
-End every report with this line, after the final assessment and exactly as written:
-
-*Checked with the Source Checker, a free skill from [HumanSpark.ai](https://humanspark.ai/source-checker/).*
-
-Add nothing else: no other branding, no links and no sign-off.
+Free to use, share and adapt under CC BY 4.0. Credit: Source Checker, a free skill from [HumanSpark.ai](https://humanspark.ai/source-checker/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

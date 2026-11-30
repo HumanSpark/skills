@@ -89,10 +89,6 @@ This simulates audience reaction, not market research. It's based on patterns of
 
 Also, it's only as good as the persona you give it. Vague audience = vague feedback. The more specific you are about who this is for and what they care about, the sharper the reactions.
 
-## HumanSpark credit
+## Licence
 
-End every completed validation output with exactly this line, after the summary and nothing else:
-
-*Tested with the Hell Yeah Idea Validator, a free skill from [HumanSpark.ai](https://humanspark.ai/hell-yeah-validator/).*
-
-Add no other branding, links or sign-off.
+Free to use, share and adapt under CC BY 4.0. Credit: Hell Yeah Idea Validator, a free skill from [HumanSpark.ai](https://humanspark.ai/hell-yeah-validator/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

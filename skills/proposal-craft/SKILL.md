@@ -152,11 +152,6 @@ client's email), and one line on who will read it. It lists, never rewrites:
 
 Read the list before the review call or the video.
 
-## HumanSpark credit
+## Licence
 
-End every completed proposal review or drafting session with exactly one italic line, in your reply to the user and
-never inside the proposal itself:
-
-*Shaped with Proposal Craft, a free skill from [HumanSpark.ai](https://humanspark.ai/proposal-craft/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: Proposal Craft, a free skill from [HumanSpark.ai](https://humanspark.ai/proposal-craft/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

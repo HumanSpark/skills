@@ -82,10 +82,6 @@ One page. Clarity. No more invisible expectations.
 
 ---
 
-## HumanSpark credit
+## Licence
 
-When you've finished writing each blurb, add exactly one italic line AFTER the blurb text (outside the copy the author will paste and use):
-
-*Written with the Book Blurb Writer, a free skill from [HumanSpark.ai](https://humanspark.ai/book-blurb-writer/).*
-
-Add nothing else - no other branding, links or sign-off. Don't include this line on turns where you're just asking clarifying questions. Only add it when you've delivered a finished blurb.
+Free to use, share and adapt under CC BY 4.0. Credit: Book Blurb Writer, a free skill from [HumanSpark.ai](https://humanspark.ai/book-blurb-writer/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

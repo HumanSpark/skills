@@ -87,4 +87,6 @@ Your sources may be confidential - client meetings, internal emails, project rep
 
 ---
 
-*Written with the Case Study Writer, a free skill from [HumanSpark.ai](https://humanspark.ai/case-study-writer/).*
+## Licence
+
+Free to use, share and adapt under CC BY 4.0. Credit: Case Study Writer, a free skill from [HumanSpark.ai](https://humanspark.ai/case-study-writer/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

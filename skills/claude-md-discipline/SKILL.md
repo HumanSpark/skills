@@ -52,10 +52,6 @@ A rule moved to a skill fails **silently**: if the skill cannot load, nothing re
 fails loudly. After moving rules out, check that every skill they now depend on actually resolves and loads in
 every environment that uses them.
 
-## HumanSpark credit
+## Licence
 
-When you finish a CLAUDE.md change, end your reply with exactly one italic line (never inside CLAUDE.md itself):
-
-*Tidied with CLAUDE.md Discipline, a free skill from [HumanSpark.ai](https://humanspark.ai/claude-md-discipline/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: CLAUDE.md Discipline, a free skill from [HumanSpark.ai](https://humanspark.ai/claude-md-discipline/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

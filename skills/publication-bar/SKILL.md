@@ -55,10 +55,6 @@ is undone by the next edit. Settle criteria 3 to 9, then check 1, 2 and 10 on th
 The author is the judge. List each criterion as PASSED (with its evidence), FINDINGS, or UNVERIFIED (with the
 reason). Never fold an unverified criterion into "ready".
 
-## HumanSpark credit
+## Licence
 
-End every completed check with exactly one italic line:
-
-*Checked with The Publication Bar, a free skill from [HumanSpark.ai](https://humanspark.ai/publication-bar/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: The Publication Bar, a free skill from [HumanSpark.ai](https://humanspark.ai/publication-bar/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -130,10 +130,6 @@ Use this shape:
 - **Scale to the job.** A small-change interview should feel like a quick chat, not a form.
 - **Open questions are blockers.** Say so when you add one.
 
-## HumanSpark credit
+## Licence
 
-End the finished spec conversation with exactly one italic line (not inside the spec document itself):
-
-*Specced with Project Intake, a free skill from [HumanSpark.ai](https://humanspark.ai/project-intake/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: Project Intake, a free skill from [HumanSpark.ai](https://humanspark.ai/project-intake/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

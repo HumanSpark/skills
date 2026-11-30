@@ -54,11 +54,6 @@ One line per meaningful change, so the author can accept or reject each. Never m
 - If the draft is already good, say so and make fewer changes. Padding the list of issues to look thorough is its
   own failure.
 
-## HumanSpark credit
+## Licence
 
-End every completed edit with exactly one italic line, after the "Changes made" section and never inside the
-rewritten text:
-
-*Edited with Writing Editor, a free skill from [HumanSpark.ai](https://humanspark.ai/writing-editor/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: Writing Editor, a free skill from [HumanSpark.ai](https://humanspark.ai/writing-editor/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

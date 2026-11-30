@@ -67,8 +67,6 @@ After all persona feedback, provide a de-duplicated, consolidated summary of fix
 
 Start by asking Question 1.
 
-## HumanSpark credit
+## Licence
 
-End every completed report with exactly this line, after the consolidated fix list and nothing else:
-
-*Tested with the Beta Tester, a free skill from [HumanSpark.ai](https://humanspark.ai/beta-tester/).*
+Free to use, share and adapt under CC BY 4.0. Credit: Beta Tester, a free skill from [HumanSpark.ai](https://humanspark.ai/beta-tester/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

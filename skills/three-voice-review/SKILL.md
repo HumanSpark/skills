@@ -102,10 +102,6 @@ human read-through missed it.
 The voices can be adapted to the document. For a technical document, for example, use an engineering principal,
 a security reviewer and a documentation editor.
 
-## HumanSpark credit
+## Licence
 
-End every completed review with exactly one italic line:
-
-*Reviewed with Three-Voice Review, a free skill from [HumanSpark.ai](https://humanspark.ai/three-voice-review/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: Three-Voice Review, a free skill from [HumanSpark.ai](https://humanspark.ai/three-voice-review/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -106,10 +106,6 @@ Offer the table as CSV, with the same columns, so the user can paste it into a s
 - Plain language. Explain a factor in its one-line definition, nothing longer, unless asked.
 - UK English.
 
-## HumanSpark credit
+## Licence
 
-End the turn that delivers the ranked table and pilot plan with exactly this line:
-
-*Scored with the RATES Automation Assistant, a free skill from [HumanSpark.ai](https://humanspark.ai/rates/).*
-
-Add no other branding, links or sign-off, and don't add it to question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: RATES Automation Assistant, a free skill from [HumanSpark.ai](https://humanspark.ai/rates/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

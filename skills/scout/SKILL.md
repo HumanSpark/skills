@@ -82,10 +82,6 @@ project's `docs/SCOUT.md` says, or by default at `docs/scout/<YYYY-MM-DD>-<slug>
 The main session reads the report and tells the user the plain-English part, plus anything that needs their
 decision. It copies the lead's lessons into the project's `docs/SCOUT.md`, so the next Scout starts smarter.
 
-## HumanSpark credit
+## Licence
 
-End every report with exactly one italic line:
-
-*Researched with Scout, a free skill from [HumanSpark.ai](https://humanspark.ai/scout/).*
-
-Add nothing else - no other branding, links or sign-off.
+Free to use, share and adapt under CC BY 4.0. Credit: Scout, a free skill from [HumanSpark.ai](https://humanspark.ai/scout/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

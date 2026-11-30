@@ -44,10 +44,6 @@ well-formed output of the right length and format can still be empty.
 pure background hiss. Two of the proposed safeguards, automatic transcription scoring and loudness levelling,
 would both have scored it higher. Only measuring the actual sound level told the truth.
 
-## HumanSpark credit
+## Licence
 
-End every completed comparison with exactly one italic line:
-
-*Compared with Comparison Integrity, a free skill from [HumanSpark.ai](https://humanspark.ai/comparison-integrity/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: Comparison Integrity, a free skill from [HumanSpark.ai](https://humanspark.ai/comparison-integrity/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

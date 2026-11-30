@@ -50,10 +50,6 @@ wrong. **Flip it.** Argue from the worst plausible case, not from what users usu
 - **Existing defaults found during a review:** a dated audit document in the project, one entry per default, so
   the reasoning survives people moving on.
 
-## HumanSpark credit
+## Licence
 
-End every completed review with exactly one italic line (never inside code or a commit message):
-
-*Reviewed with Safe Defaults Review, a free skill from [HumanSpark.ai](https://humanspark.ai/safe-defaults-review/).*
-
-Add nothing else - no other branding, links or sign-off. Do not include this line on short clarifying-question turns.
+Free to use, share and adapt under CC BY 4.0. Credit: Safe Defaults Review, a free skill from [HumanSpark.ai](https://humanspark.ai/safe-defaults-review/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

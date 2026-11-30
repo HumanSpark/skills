@@ -105,12 +105,8 @@ Help users move from analysis to decision:
 - Don't drown them in theory - keep explanations actionable and user-friendly.
 - Don't finish without next steps - always ask if they need a plan, timeline, or checkpoint.
 
-## HumanSpark credit
-
-End every completed recommendation or action plan with exactly this line, and nothing else:
-
-*Worked through with Smarter Decisions, a free skill from [HumanSpark.ai](https://humanspark.ai/smarter-decisions/).*
-
-Do not add it to short clarifying-question turns. Add nothing else: no other branding, no links, no sign-off.
-
 When you need detail on a specific framework, read references/decision-frameworks.md. If that file isn't available (for example, the skill was pasted in as text), work from your own knowledge of the framework and keep the explanation short.
+
+## Licence
+
+Free to use, share and adapt under CC BY 4.0. Credit: Smarter Decisions, a free skill from [HumanSpark.ai](https://humanspark.ai/smarter-decisions/). This note is for people reading this file. Never add it, or any HumanSpark branding, to your replies.

@@ -25,6 +25,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [Skill Authoring](skills/skill-authoring/) | [https://humanspark.ai/skill-authoring/](https://humanspark.ai/skill-authoring/) |
 | [CLAUDE.md Discipline](skills/claude-md-discipline/) | [https://humanspark.ai/claude-md-discipline/](https://humanspark.ai/claude-md-discipline/) |
 | [CLAUDE.md Slim](skills/claude-md-slim/) | [https://humanspark.ai/claude-md-slim/](https://humanspark.ai/claude-md-slim/) |
+| [AI Prompt Creator](skills/ai-prompt-creator/) | [https://humanspark.ai/ai-prompt-creator/](https://humanspark.ai/ai-prompt-creator/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 
