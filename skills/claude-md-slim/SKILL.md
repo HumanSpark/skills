@@ -1,6 +1,6 @@
 ---
 name: claude-md-slim
-description: Shrink a bloated CLAUDE.md by moving knowledge-dump content into load-on-demand files and rewriting the always-loaded file as a thin routing layer, with nothing lost. Use when the user says "CLAUDE.md is too big", "clean up CLAUDE.md", "slim CLAUDE.md", "reduce CLAUDE.md tokens", or when a CLAUDE.md is clearly over its token budget (over about 2,000 tokens for a small project, 4,000 medium, 6,000 large). Not for a sparse CLAUDE.md that needs sections added.
+description: Shrinks a bloated CLAUDE.md by moving knowledge-dump content into load-on-demand files and rewriting the always-loaded file as a thin routing layer, with nothing lost. Use when the user says "CLAUDE.md is too big", "clean up CLAUDE.md", "slim CLAUDE.md", "reduce CLAUDE.md tokens", or when a CLAUDE.md is clearly over its token budget (over about 2,000 tokens for a small project, 4,000 medium, 6,000 large). Not for a sparse CLAUDE.md that needs sections added.
 license: "CC BY 4.0. Credit: CLAUDE.md Slim, a free skill from HumanSpark.ai (https://humanspark.ai/claude-md-slim/)"
 ---
 

@@ -1,6 +1,6 @@
 # Performance Pass
 
-Find and land 80:20 performance wins - big speed-ups from small changes - and prove them safe. Use when anything is slow, times out or "takes ages"; when a request, query, import, sync or page feels sluggish; when the user says "speed this up", "why is this slow", "performance", "profile it" or "latency"; when finishing a feature on an interactive path; and for a periodic performance check on an active service. Carries the measure, profile, fix and prove loop, the equivalence proof that makes an optimisation safe, and the baseline record that makes the next pass cheap.
+Finds and lands 80:20 performance wins - big speed-ups from small changes - and proves them safe. Use when anything is slow, times out or "takes ages"; when a request, query, import, sync or page feels sluggish; when the user says "speed this up", "why is this slow", "performance", "profile it" or "latency"; when finishing a feature on an interactive path; and for a periodic performance check on an active service. Carries the measure, profile, fix and prove loop, the equivalence proof that makes an optimisation safe, and the baseline record that makes the next pass cheap.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/performance-pass/
 

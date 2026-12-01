@@ -1,6 +1,6 @@
 # Case Study Writer
 
-Draft case studies from interviews. Keeps client claims accurate, flags missing proof, avoids invented results. Use whenever you need to shape an interview into a case study, write a client success story, or turn a testimonial into a structured narrative.
+Drafts case studies from interviews. Keeps client claims accurate, flags missing proof, avoids invented results. Use whenever you need to shape an interview into a case study, write a client success story, or turn a testimonial into a structured narrative.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/case-study-writer/
 

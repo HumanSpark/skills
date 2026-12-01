@@ -1,6 +1,6 @@
 ---
 name: case-study-writer
-description: Draft case studies from interviews. Keeps client claims accurate, flags missing proof, avoids invented results. Use whenever you need to shape an interview into a case study, write a client success story, or turn a testimonial into a structured narrative.
+description: Drafts case studies from interviews. Keeps client claims accurate, flags missing proof, avoids invented results. Use whenever you need to shape an interview into a case study, write a client success story, or turn a testimonial into a structured narrative.
 license: "CC BY 4.0. Credit: Case Study Writer, a free skill from HumanSpark.ai (https://humanspark.ai/case-study-writer/)"
 ---
 

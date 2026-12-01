@@ -1,6 +1,6 @@
 # Book Blurb Writer
 
-Write your back cover copy, Amazon description, or short blurb that sells your book. Interviews you for the five things a blurb must carry - reader, problem, transformation, angle, authority - then writes to the format's constraints and job. Never invents endorsements, reviews or credentials. Use whenever you need a book description, back cover copy, short blurb, or ebook description.
+Writes back cover copy, an Amazon description or a short blurb that sells a book. Interviews you for the five things a blurb must carry - reader, problem, transformation, angle, authority - then writes to the format's constraints and job. Never invents endorsements, reviews or credentials. Use whenever you need a book description, back cover copy, short blurb, or ebook description.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/book-blurb-writer/
 
