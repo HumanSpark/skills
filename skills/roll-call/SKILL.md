@@ -24,7 +24,7 @@ changed, problems one session noticed and no session owns, and sessions that sto
 | How | Looks only. No session is messaged. | Messages every session and collects replies. |
 | Takes | Seconds, no usage in other sessions | Up to ten minutes, a turn in every session |
 | Finds | A session stopped at an approval prompt or an error; who is running; who is idle | Decisions, deadlines, risks, items only that session knows |
-| Cannot find | Anything not visible from outside | A session stopped at a prompt: it cannot reply |
+| Cannot find | Anything not visible from outside | A session stopped at a prompt: it may not be able to reply |
 
 "Quick roll call", "anyone stuck?", "is anything waiting on me?" mean quick. "Roll call", "full roll call", "catch me
 up", "what needs me?" mean full. **A full roll call always starts with the quick look,** so a session that cannot
@@ -69,7 +69,7 @@ session is holding: that is what the full round is for. An idle session can stil
 
 ## Steps
 
-0. **Do the quick look above first** and keep its result. A peer that is stopped at a prompt will not reply: mark it
+0. **Do the quick look above first** and keep its result. A peer that is stopped at a prompt may not reply: mark it
    stopped now so the wait for it does not hold collection open.
 
 1. **Take the peer list once.** List the open sessions. Leave out yourself and any session shown as offline. This
