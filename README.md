@@ -27,6 +27,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [CLAUDE.md Slim](skills/claude-md-slim/) | [https://humanspark.ai/claude-md-slim/](https://humanspark.ai/claude-md-slim/) |
 | [AI Prompt Creator](skills/ai-prompt-creator/) | [https://humanspark.ai/ai-prompt-creator/](https://humanspark.ai/ai-prompt-creator/) |
 | [tmux Session Control](skills/tmux-session-control/) | [https://humanspark.ai/tmux-session-control/](https://humanspark.ai/tmux-session-control/) |
+| [Roll Call](skills/roll-call/) | [https://humanspark.ai/roll-call/](https://humanspark.ai/roll-call/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 
