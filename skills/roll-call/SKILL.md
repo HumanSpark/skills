@@ -81,7 +81,10 @@ session is holding: that is what the full round is for. An idle session can stil
    sends ten minutes at most. Count each peer once.
 5. **Check what would change a decision** (see "Checking claims").
 6. **Compile and deliver** the report (see "The report").
-7. **Save the full report** where the coordinating session keeps its records, so the next run can compare.
+7. **File the full report where the user keeps reports,** every full run. If a report-filing skill or a standing
+   reports folder exists, use it: follow its naming, upload and verification rules, put the run ID in the name, and
+   give the user the link. Otherwise save it in the coordinating session's records and say where. Carry forward
+   each open item from the previous roll-call report, so the next run can compare. A quick look is not filed.
 
 ## The prompt
 
@@ -215,5 +218,5 @@ record.
 
 ## When the report is delivered
 
-End with one line: how many items need the user, how many sessions did not answer, and where the full record is.
+End with one line: how many items need the user, how many sessions did not answer, and the link to the filed report.
 Then stop. Do not chase the items yourself unless the user asks.
