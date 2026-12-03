@@ -28,6 +28,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [AI Prompt Creator](skills/ai-prompt-creator/) | [https://humanspark.ai/ai-prompt-creator/](https://humanspark.ai/ai-prompt-creator/) |
 | [tmux Session Control](skills/tmux-session-control/) | [https://humanspark.ai/tmux-session-control/](https://humanspark.ai/tmux-session-control/) |
 | [Roll Call](skills/roll-call/) | [https://humanspark.ai/roll-call/](https://humanspark.ai/roll-call/) |
+| [ETA - can I walk away?](skills/eta/) | [https://humanspark.ai/eta/](https://humanspark.ai/eta/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 
