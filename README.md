@@ -29,6 +29,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [tmux Session Control](skills/tmux-session-control/) | [https://humanspark.ai/tmux-session-control/](https://humanspark.ai/tmux-session-control/) |
 | [Roll Call](skills/roll-call/) | [https://humanspark.ai/roll-call/](https://humanspark.ai/roll-call/) |
 | [ETA - can I walk away?](skills/eta/) | [https://humanspark.ai/eta/](https://humanspark.ai/eta/) |
+| [Private podcast episode](skills/private-podcast-episode/) | [https://humanspark.ai/private-podcast-episode/](https://humanspark.ai/private-podcast-episode/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 
