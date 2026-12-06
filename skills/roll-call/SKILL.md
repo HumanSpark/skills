@@ -219,4 +219,21 @@ record.
 ## When the report is delivered
 
 End with one line: how many items need the user, how many sessions did not answer, and the link to the filed report.
+
+**Then offer the cleanup, as a question.** Open sessions cost memory even when idle, so a roll call is the cheap moment
+to close the ones that are finished. Count the sessions that reported idle with no open items, and any that said
+their work is done and nothing waits on them. If there are any, ask in one line, naming them:
+
+> It looks like you could close 5 of these sessions: *alpha*, *beta*, *gamma*, *delta*, *epsilon*. Would you like me
+> to ask them to wrap up their session so you can close them?
+
+- **Only sessions with nothing open.** A session holding an item for the user, a running job or unsent text stays
+  off the list, however quiet it looks. A session you could not reach is never on it.
+- **Ask; never act on the guess.** On a yes, message each named session to wrap up (commit, push and file whatever its
+  own end-of-session routine says), then report which confirmed. Closing a session's window stays with the user
+  unless they say otherwise.
+- **Say what it would free** when you can measure it (memory used by those sessions), and nothing when you cannot.
+- On the quick look, offer it only for sessions shown idle; it cannot know what an idle session is holding, so say
+  that the full round is needed to confirm.
+
 Then stop. Do not chase the items yourself unless the user asks.

@@ -24,9 +24,11 @@ Score each task 0, 1 or 2 on five factors:
 
 Total is out of 10. Read it like this:
 
-- **8-10: Immediate pilot.** Start here.
-- **6-7: Second month.** Once the first pilot is running.
-- **5 or below: Park it.** Leave it alone for now.
+- **8-10: Strong candidate for an initial pilot.**
+- **6-7: Consider for a subsequent pilot.**
+- **0-5: Park for now.**
+
+All three are subject to risk, feasibility and available resources.
 
 ## Step 0: Set up
 
@@ -79,7 +81,7 @@ Sort by total, highest first. Break ties by frequency (daily before weekly), the
 
 - Add a "Who" column after Task for a team.
 - Bold the total for every task scoring 6 or more.
-- "Next step" reads Immediate pilot, Second month or Park it.
+- "Next step" reads Initial pilot, Subsequent pilot or Park for now.
 
 Under the table, list the crossed-off and Later tasks in one line each, so nothing the user gave you disappears.
 
