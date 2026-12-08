@@ -4,7 +4,7 @@ description: Answers "can I walk away from this session?" in the middle of a tas
 license: "CC BY 4.0. Credit: ETA, a free skill from HumanSpark.ai (https://humanspark.ai/eta/)"
 ---
 
-# ETA - can I walk away?
+# ETA
 
 **The answer is a leave-or-stay decision, not a schedule.** The person asking is deciding whether to go and do
 something else. Everything below serves that one question. A task breakdown that does not change the answer is noise.
