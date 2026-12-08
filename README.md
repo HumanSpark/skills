@@ -1,6 +1,6 @@
 # HumanSpark AI skills
 
-Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a plain-text instruction file with no scripts, so you can read every line before you install it.
+Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a plain-text instruction file you can read in full before you install it.
 
 | Skill | Guide |
 |---|---|

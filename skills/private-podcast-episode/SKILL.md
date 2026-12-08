@@ -6,7 +6,7 @@ license: "CC BY 4.0. Credit: Private Podcast Episode, a free skill from HumanSpa
 
 # Private podcast episode
 
-A private podcast is the easiest way to listen to your own material: briefings, notes, reports, course
+A private podcast lets you listen to your own material: briefings, notes, reports, course
 scripts. You write it, a text-to-speech (TTS) engine voices it, and it lands in the podcast app you
 already use, next to everything else you listen to. Nobody else can see the feed.
 
