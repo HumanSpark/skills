@@ -31,7 +31,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [ETA - can I walk away?](skills/eta/) | [https://humanspark.ai/eta/](https://humanspark.ai/eta/) |
 | [Private podcast episode](skills/private-podcast-episode/) | [https://humanspark.ai/private-podcast-episode/](https://humanspark.ai/private-podcast-episode/) |
 | [Review pack](skills/review-pack/) | [https://humanspark.ai/review-pack/](https://humanspark.ai/review-pack/) |
-| [Operator handover - one script, one command, never paste-blocks](skills/operator-handover/) | [https://humanspark.ai/operator-handover/](https://humanspark.ai/operator-handover/) |
+| [Operator Handover](skills/operator-handover/) | [https://humanspark.ai/operator-handover/](https://humanspark.ai/operator-handover/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 

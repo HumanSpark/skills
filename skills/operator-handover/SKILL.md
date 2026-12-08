@@ -4,7 +4,7 @@ description: Decides whether a command should be handed to a human at all, and p
 license: "CC BY 4.0. Credit: Operator Handover, a free skill from HumanSpark.ai (https://humanspark.ai/operator-handover/)"
 ---
 
-# Operator handover - one script, one command, never paste-blocks
+# Operator Handover
 
 When a human (the operator) has to run something for you - provisioning, a cutover, a migration,
 a recovery, a single `sudo` line - the way you hand it over decides whether it works on their first
