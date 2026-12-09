@@ -1,6 +1,6 @@
 ---
 name: review-pack
-description: Builds a review pack - one zip under 4 MB holding a detailed REPORT.md on current status and what's next, plus screenshots, never a video file - and hands it over as a download the reader can open where they are reading, never as a path on your machine. Use when the user says "review pack", "give me a review pack", "pack it up for me", "a zip to download", "send me the report and screenshots", "all-in-one zip", or asks for something to download and read about finished or in-flight work. Also use when a brief says to deliver a review pack at the end.
+description: Builds a review pack - one file holding a detailed report on current status and what's next: the Markdown report alone when there is nothing else to include, or a zip under 4 MB of the report plus screenshots, never a video file - and hands it over as a download the reader can open where they are reading, never as a path on your machine. Use when the user says "review pack", "give me a review pack", "pack it up for me", "a zip to download", "send me the report and screenshots", "all-in-one zip", or asks for something to download and read about finished or in-flight work. Also use when a brief says to deliver a review pack at the end.
 license: "CC BY 4.0. Credit: Review Pack, a free skill from HumanSpark.ai (https://humanspark.ai/review-pack/)"
 ---
 
@@ -8,7 +8,7 @@ license: "CC BY 4.0. Credit: Review Pack, a free skill from HumanSpark.ai (https
 
 A review pack is how you hand finished or in-flight work to someone who will sit down and judge it,
 often on a phone or in a browser, away from your machine. It is one file they can download and open:
-a detailed report, with the screenshots it talks about beside it.
+a detailed report, on its own or zipped with the screenshots it talks about.
 
 Two failures are common. The pack grows too big to download comfortably, because recordings and full
 logs went in. Or the "report" is a list of files with no account of what changed. These rules prevent
@@ -16,20 +16,22 @@ both.
 
 ## The five rules
 
-1. **One zip, under 4 MB.** Measure the finished file, never estimate: under 4,000,000 bytes. Aim for
-   about 3 MB, so one late screenshot does not tip it over.
+1. **One file.** Nothing to include beside the report: the Markdown report alone, no zip. Screenshots or
+   other files: one zip under 4 MB. Measure the finished zip, never estimate: under 4,000,000 bytes. Aim
+   for about 3 MB, so one late screenshot does not tip it over.
 2. **Never a video file.** No `.mp4`, `.webm`, `.mov`, `.mkv`, `.avi` or animated `.gif`. If motion
    matters, show it as two or three still frames, each with a caption: before, during, after. A
    recording can live somewhere else; say where in the report.
 3. **Screenshots wherever there is something to see.** A page, a terminal result, a rendered document.
    Matching before and after pairs when the work changed something that already existed. Use made-up
    example data unless the reader asked for real data.
-4. **Hand it over as a download where they read.** Attach the zip in the chat, the ticket or the email
-   the reader actually uses, and check that the attachment went through. A path on your machine, or
-   "it's in the output folder", is not delivery: they may be reading on a phone and cannot open it. You
-   can mention the path as well, never instead. If the attachment fails, say so plainly and fix it.
-5. **Always a `REPORT.md` at the top level.** Detailed, on current status and what's next. Typically
-   2,000 to 3,000 words, up to 10,000 when the work needs it. A file index is never a report.
+4. **Hand it over as a download where they read.** Attach the pack in the chat, the ticket or the
+   email the reader actually uses, and check that the attachment went through. A path on your machine,
+   or "it's in the output folder", is not delivery: they may be reading on a phone and cannot open it.
+   You can mention the path as well, never instead. If the attachment fails, say so plainly and fix it.
+5. **Always the report.** In a zip it is `REPORT.md` at the top level. Detailed, on current status and
+   what's next. Typically 2,000 to 3,000 words, up to 10,000 when the work needs it. A file index is
+   never a report.
 
 ## The report
 
@@ -62,9 +64,13 @@ of each change, not for narration.
 If screenshots push it over 4 MB: convert the largest PNGs to JPEG at quality 80 or resize them, then
 drop the least important. Never drop the report, and never ship it over the limit with an apology.
 
-## Build it with the script
+## Build it
 
-If this skill came with `scripts/build_pack.py`, use it. It needs Python 3 and nothing else.
+**Report only:** name it `<project>-<topic>-review-YYYYMMDD-HHMMSS.md`, check it is 500 to 10,000 words
+and holds nothing that looks like a key or token, then hand it over as in "Then" below.
+
+**With screenshots or other files:** build the zip. If this skill came with `scripts/build_pack.py`,
+use it. It needs Python 3 and nothing else.
 
 ```
 python3 scripts/build_pack.py <folder> <out.zip>
@@ -102,5 +108,6 @@ looks like a key or token, then measure the finished zip in bytes.
 - Let a README or a file table stand in for the report.
 - Include a video "because it is small". The rule is never.
 - Estimate the size. Measure the finished zip.
-- Give a path or a link in place of the attached zip.
+- Zip a report that has nothing beside it. A lone Markdown file is the pack.
+- Give a path or a link in place of the attached file.
 - Wait to be asked twice. When someone says "review pack", this is what they get the first time.
