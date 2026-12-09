@@ -32,6 +32,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [Private podcast episode](skills/private-podcast-episode/) | [https://humanspark.ai/private-podcast-episode/](https://humanspark.ai/private-podcast-episode/) |
 | [Review pack](skills/review-pack/) | [https://humanspark.ai/review-pack/](https://humanspark.ai/review-pack/) |
 | [Operator Handover](skills/operator-handover/) | [https://humanspark.ai/operator-handover/](https://humanspark.ai/operator-handover/) |
+| [AI Delegation](skills/ai-delegation/) | [https://humanspark.ai/ai-delegation/](https://humanspark.ai/ai-delegation/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 

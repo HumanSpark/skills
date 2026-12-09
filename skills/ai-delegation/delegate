@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+# File: delegate
+# Purpose: The local-model worker for the AI Delegation skill: hand one coding task to a model on your own hardware
+#          through an agent CLI (Claude Code by default), sandboxed, and let a check you supply decide the result.
+# Project: HumanSpark skills, AI Delegation (public variant of our internal tool) | Date: 2026-12-08
+#
+# Overview: a Claude session (the orchestrator) delegates a small coding task to a model running on your own hardware,
+# then reads the diff and applies it only if it is right. Steps for `do`:
+#   1. Clone the repo's committed HEAD into a fresh directory (--no-hardlinks), so the model never touches your tree,
+#      your index or your .git. Uncommitted changes are invisible to it: commit first.
+#   2. Ask the endpoint what it is serving (GET /v1/models) and print it. The run records what the server REPORTS,
+#      never a remembered model name, so swapping the model can never pass unnoticed. `expect` pins a model id.
+#   3. Run the agent CLI in the clone. With bubblewrap (bwrap) present: no network at all except one unix socket that
+#      this script bridges to your endpoint; your home directory is hidden; the clone is the only writable project
+#      tree and its .git is read-only. Without bwrap the run is NOT sandboxed and needs --allow-unsandboxed.
+#   4. Run your --check in the same sandbox. Its exit code is the verdict; the agent's own exit code is never trusted.
+#   5. Make the diff inside the sandbox, with git's config, hooks, attributes and external diff drivers switched off,
+#      so a planted config cannot hide a change. Print it, save it, and print PASS or FAIL.
+# Exit codes for `do`: 0 PASS, 1 FAIL (the check failed), 2 usage, clone or harness error, 3 endpoint not serving or
+#   not the expected model, 5 switched off. On 2, 3 and 5 the orchestrator does the task itself.
+# State (on/off switch, pinned model): $DELEGATE_STATE, default ~/.config/delegate/state.json.
+# Dependencies: Python 3.9+, git, the agent CLI; bubblewrap for the sandbox (Linux). Standard library only.
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shlex
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+STATE = Path(os.environ.get("DELEGATE_STATE", Path.home() / ".config/delegate/state.json"))
+OUT_ROOT = Path(os.environ.get("DELEGATE_OUT", Path.home() / ".local/state/delegate"))
+SB = "/tmp/dlg"  # where the agent binary and this script appear inside the sandbox
+INNER_PORT = 18080  # the sandbox's own loopback port that leads to the bridge
+
+EPILOG = """examples:
+  delegate status
+  delegate do --repo . --check 'python3 -m pytest -q tests/test_parser.py' -- 'Make parse_date accept ISO weeks; add a test'
+  DELEGATE_URL=http://127.0.0.1:1234 delegate do --repo ~/proj --check 'make test' -- 'Fix the off-by-one in pager.py'
+  delegate off "model is being swapped"      # every `do` now exits 5
+  delegate expect qwen3-coder-30b            # refuse (exit 3) unless the server reports this model id
+"""
+
+
+def die(msg: str, hint: str, code: int = 2) -> None:
+    print(f"delegate: {msg}\n  hint: {hint}", file=sys.stderr)
+    sys.exit(code)
+
+
+# --- state: the switch and the pin -------------------------------------------------------------------------------
+def load_state() -> dict:
+    if not STATE.exists():
+        return {"enabled": True, "off_reason": "", "expected_model": ""}
+    try:
+        return json.loads(STATE.read_text())
+    except (OSError, ValueError) as e:
+        die(f"cannot read the state file {STATE}: {e}", "fix or delete it; `delegate on` writes a fresh one")
+
+
+def save_state(st: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = STATE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(st, indent=2))
+    tmp.replace(STATE)
+
+
+# --- the endpoint ---------------------------------------------------------------------------------------------------
+def served_models(base: str, key: str | None) -> list[dict]:
+    """What the server says it serves. Raises OSError/ValueError if it cannot be asked."""
+    req = urllib.request.Request(base.rstrip("/") + "/v1/models")
+    if key:
+        req.add_unredirected_header("Authorization", f"Bearer {key}")
+        req.add_unredirected_header("x-api-key", key)
+    with urllib.request.urlopen(req, timeout=10) as r:
+        data = json.loads(r.read())
+    models = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(models, list) or not models:
+        raise ValueError(f"/v1/models returned no models: {str(data)[:200]}")
+    return models
+
+
+def describe(m: dict) -> str:
+    extra = [f"{k}={m[k]}" for k in ("engine", "owned_by") if m.get(k)]
+    return m.get("id", "?") + (f" ({', '.join(extra)})" if extra else "")
+
+
+# --- the socket bridge (the sandbox's only way out) ---------------------------------------------------------------
+def _pump(src: socket.socket, dst: socket.socket) -> None:
+    try:
+        while data := src.recv(65536):
+            dst.sendall(data)
+    except OSError:
+        pass  # one side reset; the other direction ends on its own
+    finally:
+        try:
+            dst.shutdown(socket.SHUT_WR)
+        except OSError:
+            pass  # already closed
+
+
+def _serve(listener: socket.socket, connect) -> None:
+    while True:
+        try:
+            client, _ = listener.accept()
+        except OSError:
+            return  # listener closed: the run is over
+        try:
+            upstream = connect()
+        except OSError as e:
+            print(f"delegate bridge: upstream connect failed ({e})", file=sys.stderr, flush=True)
+            client.close()
+            continue
+        for a, b in ((client, upstream), (upstream, client)):
+            threading.Thread(target=_pump, args=(a, b), daemon=True).start()
+
+
+def bridge_out(sock_path: Path, host: str, port: int) -> socket.socket:
+    """Outside the sandbox: unix socket -> the real endpoint."""
+    lst = socket.socket(socket.AF_UNIX)
+    lst.bind(str(sock_path))
+    lst.listen(16)
+    threading.Thread(target=_serve, args=(lst, lambda: socket.create_connection((host, port), 10)), daemon=True).start()
+    return lst
+
+
+def inner(argv: list[str]) -> int:
+    """Inside the sandbox: 127.0.0.1:INNER_PORT -> the unix socket, then run the command and return its exit code."""
+    sock_path, cmd = argv[0], argv[1:]
+    lst = socket.socket(socket.AF_INET)
+    lst.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    lst.bind(("127.0.0.1", INNER_PORT))
+    lst.listen(16)
+
+    def connect() -> socket.socket:
+        s = socket.socket(socket.AF_UNIX)
+        s.connect(sock_path)
+        return s
+
+    threading.Thread(target=_serve, args=(lst, connect), daemon=True).start()
+    return subprocess.run(cmd).returncode
+
+
+# --- the sandbox --------------------------------------------------------------------------------------------------
+def sandbox_prefix(src: Path, home: Path | None, agent_bin: Path | None, extra_ro: list[str], env: dict[str, str]) -> list[str]:
+    """bwrap argv. home=None gives a fresh empty HOME on tmpfs (used for the check and the diff, never shared with the
+    agent: a file the agent planted in its HOME, e.g. a Python usercustomize under ~/.local, must not be able to forge the verdict)."""
+    cmd = [
+        "bwrap", "--unshare-all", "--new-session", "--die-with-parent", "--clearenv",
+        "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+        "--tmpfs", "/tmp", "--tmpfs", "/home", "--tmpfs", "/run",
+    ]
+    # Hide everything that is not system software: other homes, mounts, service data. --ro adds back what a tool needs.
+    for d in ["/root", "/opt", "/srv", "/mnt", "/media", "/var", str(Path.home())]:
+        if Path(d).is_dir() and not d.startswith("/home/"):
+            cmd += ["--tmpfs", d]
+    cmd += ["--ro-bind", str(Path(__file__).resolve()), f"{SB}/delegate"]
+    if (src.parent / "diff.patch").exists():
+        cmd += ["--ro-bind", str(src.parent / "diff.patch"), f"{SB}/diff.patch"]
+    if agent_bin:
+        cmd += ["--ro-bind", str(agent_bin), f"{SB}/agent"]
+    for p in extra_ro:
+        cmd += ["--ro-bind", p, p]
+    cmd += [
+        "--bind", str(src), str(src), "--ro-bind", str(src / ".git"), str(src / ".git"),
+        "--chdir", str(src),
+    ]
+    if home is not None:
+        cmd += ["--bind", str(home), str(home), "--setenv", "HOME", str(home)]
+    else:
+        cmd += ["--dir", "/tmp/home", "--setenv", "HOME", "/tmp/home"]
+    cmd += [
+        "--setenv", "PATH", "/usr/local/bin:/usr/bin:/bin",
+        "--setenv", "LANG", "C.UTF-8", "--setenv", "TERM", "dumb",
+    ]
+    for k, v in env.items():
+        cmd += ["--setenv", k, v]
+    return cmd
+
+
+DIFF_SCRIPT = (  # $0 = base commit, $1 = a private temp dir for git's scratch objects and index
+    'T="$1"; mkdir -p "$T/obj" || exit 9; '
+    'export HOME=/dev/null XDG_CONFIG_HOME=/dev/null GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 '
+    'GIT_ATTR_NOSYSTEM=1 GIT_OBJECT_DIRECTORY="$T/obj" GIT_ALTERNATE_OBJECT_DIRECTORIES="$PWD/.git/objects"; '
+    'G="git -c core.attributesFile=/dev/null -c core.excludesFile= -c core.fsmonitor= -c core.hooksPath=/dev/null '
+    '-c diff.external= -c diff.ignoreSubmodules=all"; '
+    'cp .git/index "$T/idx" && GIT_INDEX_FILE="$T/idx" $G add -A -N . || { echo DIFF_FAILED >&2; exit 9; }; '
+    'GIT_INDEX_FILE="$T/idx" $G diff --text --no-renames --no-ext-diff --no-textconv --ignore-submodules=all "$0"'
+)
+
+
+def diff_refusal(patch: bytes) -> str | None:
+    """Why a diff must not be accepted unread, or None. A symlink change (new, retargeted or a mode flip) can point out
+    of the tree; NUL and control characters (C0 other than tab, newline and CR, DEL, and C1) can make what a terminal
+    shows differ from what git applies."""
+    for ln in patch.splitlines():
+        if ln.startswith((b"new file mode 120000", b"new mode 120000", b"old mode 120000")) or (
+                ln.startswith(b"index ") and ln.endswith(b" 120000")):
+            return "the diff creates or changes a symlink"
+        if ln.startswith((b"rename from ", b"copy from ", b"similarity index ")):
+            return "the diff has a rename/copy header (it is made with --no-renames)"
+    text = patch.decode("utf-8", errors="replace")
+    bad = sorted({f"U+{ord(c):04X}" for c in text if (ord(c) < 32 and c not in "\t\n\r") or 0x7F <= ord(c) <= 0x9F})
+    return f"the diff contains control characters ({', '.join(bad[:5])})" if bad else None
+
+
+# --- do -------------------------------------------------------------------------------------------------------------
+def do(a: argparse.Namespace) -> int:
+    st = load_state()
+    if not st.get("enabled", True):
+        print(f"STOP: local delegation is switched OFF ({st.get('off_reason') or 'no reason given'}). "
+              "Do this task yourself. (`delegate on` re-enables it)", file=sys.stderr)
+        return 5
+    if not a.task:
+        die("no task given", "put the task after `--`: delegate do --repo . --check 'CMD' -- 'what to change'")
+    repo = Path(a.repo).resolve()
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "--git-dir"], capture_output=True).returncode != 0:
+        die(f"{repo} is not a git repository", "point --repo at a git checkout")
+    use_bwrap = shutil.which("bwrap") is not None and not a.no_sandbox
+    if not use_bwrap and not a.allow_unsandboxed:
+        die("bubblewrap (bwrap) is not available or --no-sandbox was given, so the model would run with YOUR "
+            "permissions: it could read your files and reach the network",
+            "install bubblewrap (Linux), or accept the risk explicitly with --allow-unsandboxed")
+
+    # 1. What is serving? Record what the server reports; refuse if a pinned model is not among it.
+    key = os.environ.get("DELEGATE_API_KEY")
+    try:
+        models = served_models(a.endpoint, key)
+    except (OSError, ValueError) as e:
+        print(f"STOP: the endpoint {a.endpoint} is not serving ({e}). Do this task yourself.", file=sys.stderr)
+        return 3
+    ids = [m.get("id", "") for m in models]
+    model = a.model or ids[0]
+    expected = st.get("expected_model") or ""
+    if expected and expected not in ids:
+        print(f"STOP: the endpoint serves {ids}, not the expected '{expected}'. If you swapped the model on purpose: "
+              f"delegate expect '{ids[0]}'. Do this task yourself.", file=sys.stderr)
+        return 3
+    if model not in ids:
+        print(f"STOP: the endpoint does not serve '{model}' (it serves {ids}). Do this task yourself.", file=sys.stderr)
+        return 3
+    served = describe(next(m for m in models if m.get("id") == model))
+    print(f"endpoint {a.endpoint} serves {served} (all served: {', '.join(ids)})")
+
+    # 2. A clean clone of HEAD.
+    run_id = a.id or time.strftime("%Y%m%d-%H%M%S")
+    out = OUT_ROOT / run_id
+    if out.exists():
+        die(f"{out} already exists", "pick another --id")
+    src, home, check_src = out / "src", out / "home", out / "check"
+    home.mkdir(parents=True)
+    base = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    clone = subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", str(repo), str(src)],
+                           capture_output=True, text=True)
+    if clone.returncode != 0 or subprocess.run(["git", "-C", str(src), "checkout", "-q", "--detach", base]).returncode:
+        die(f"clone of {repo} failed: {clone.stderr.strip()}", "check the repo path and that HEAD exists")
+    # A second, untouched clone: the check runs HERE, on base plus the reviewed diff only, so nothing the agent left
+    # outside the diff (gitignored files, caches, its HOME) can make a failing change pass.
+    if subprocess.run(["git", "clone", "-q", "--no-hardlinks", "--no-checkout", str(repo), str(check_src)],
+                      capture_output=True).returncode or subprocess.run(
+                          ["git", "-C", str(check_src), "checkout", "-q", "--detach", base]).returncode:
+        die(f"second clone of {repo} failed", "check free disk space under the output directory")
+
+    # 3. The agent.
+    prompt = (f"{a.task}\n\nWork in the current directory (a git checkout). When you are done, this check must pass: "
+              f"{a.check}\nRun it yourself before you finish. Do not commit.")
+    env = {"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"}
+    url = urllib.parse.urlsplit(a.endpoint)
+    if use_bwrap:
+        if url.scheme != "http":
+            die("the sandbox bridges plain TCP, so the endpoint must be http:// (a local server)",
+                "use your server's local http address, or run with --no-sandbox --allow-unsandboxed")
+        inner_url = f"http://127.0.0.1:{INNER_PORT}{url.path.rstrip('/')}"
+    else:
+        inner_url = a.endpoint.rstrip("/")
+    if a.api == "anthropic":
+        env.update(ANTHROPIC_BASE_URL=inner_url, ANTHROPIC_API_KEY=key or "none", ANTHROPIC_MODEL=model,
+                   ANTHROPIC_SMALL_FAST_MODEL=model)
+    else:
+        env.update(OPENAI_BASE_URL=inner_url + "/v1", OPENAI_API_BASE=inner_url + "/v1",
+                   OPENAI_API_KEY=key or "none", OPENAI_MODEL=model)
+    agent = shlex.split(a.agent) if a.agent else [
+        "claude", "-p", "{prompt}", "--bare", "--model", "{model}", "--strict-mcp-config",
+        "--dangerously-skip-permissions", "--output-format", "stream-json", "--verbose"]
+    agent_path = shutil.which(agent[0])
+    if not agent_path:
+        die(f"agent CLI '{agent[0]}' not found on PATH", "install it, or pass --agent 'CMD ... {prompt}'")
+    agent_bin = Path(agent_path).resolve()
+    argv = [x.replace("{prompt}", prompt).replace("{model}", model) for x in agent]
+    if "{prompt}" not in a.agent if a.agent else False:
+        argv.append(prompt)
+
+    sock = home / "model.sock"
+    listener = None
+    if use_bwrap:
+        listener = bridge_out(sock, url.hostname or "127.0.0.1", url.port or 80)
+        agent_cmd = sandbox_prefix(src, home, agent_bin, a.ro, env) + [
+            "python3", f"{SB}/delegate", "_inner", str(sock), f"{SB}/agent"] + argv[1:]
+        diff_cmd = sandbox_prefix(src, None, None, a.ro, {}) + ["/bin/bash", "-c", DIFF_SCRIPT, base, "/tmp/dlg-diff"]
+        clean = sandbox_prefix(check_src, None, None, a.ro, {})
+        apply_cmd = clean + ["git", "-c", "core.hooksPath=/dev/null", "apply", "--whitespace=nowarn", f"{SB}/diff.patch"]
+        check_cmd = clean + ["/bin/bash", "-c", a.check]
+    else:
+        print("WARNING: running WITHOUT a sandbox (--allow-unsandboxed): the model has your permissions.", file=sys.stderr)
+        agent_cmd, check_cmd = [agent_path] + argv[1:], ["/bin/bash", "-c", a.check]
+        diff_cmd = ["/bin/bash", "-c", DIFF_SCRIPT, base, tempfile.mkdtemp(prefix="diff-", dir=out)]
+        apply_cmd = ["git", "-c", "core.hooksPath=/dev/null", "apply", "--whitespace=nowarn", str(out / "diff.patch")]
+    host_env = {**os.environ, **env} if not use_bwrap else None
+
+    t0 = time.time()
+    print(f"agent running ({'sandboxed' if use_bwrap else 'NOT sandboxed'}), timeout {a.timeout} s ...", flush=True)
+    with open(out / "agent.log", "wb") as log:
+        try:
+            agent_rc = subprocess.run(agent_cmd, cwd=src, env=host_env, stdout=log, stderr=subprocess.STDOUT,
+                                      timeout=a.timeout).returncode
+        except subprocess.TimeoutExpired:
+            agent_rc = "timeout"
+    wall = round(time.time() - t0)
+    if listener:
+        listener.close()
+
+    # 4. The diff, made where a planted git config cannot reach the host.
+    d = subprocess.run(diff_cmd, cwd=src, env=host_env, capture_output=True, timeout=120)
+    if d.returncode != 0:
+        die(f"making the diff failed: {d.stderr.decode(errors='replace').strip()[:300]}",
+            f"see {src}; nothing was applied anywhere", 2)
+    (out / "diff.patch").write_bytes(d.stdout)
+    # --text above: in-tree .gitattributes cannot mark a text file binary to hide it from review; a real binary change
+    # will not apply and so FAILs. A symlink in the diff could point out of the tree, so it is refused outright.
+    refusal = diff_refusal(d.stdout)
+    if refusal:
+        print(f"delegate FAIL: {refusal}; refused. Review {out / 'diff.patch'} by hand or do the task yourself.")
+        return 1
+
+    # 5. The check decides, on base plus that diff only (see the second clone above).
+    if d.stdout:
+        if use_bwrap:  # rebuild the prefix now that diff.patch exists, so it is bound into the sandbox
+            clean = sandbox_prefix(check_src, None, None, a.ro, {})
+            apply_cmd = clean + ["git", "-c", "core.hooksPath=/dev/null", "apply", "--whitespace=nowarn",
+                                 f"{SB}/diff.patch"]
+            check_cmd = clean + ["/bin/bash", "-c", a.check]
+        ap_ = subprocess.run(apply_cmd, cwd=check_src, env=host_env, capture_output=True, timeout=120)
+        if ap_.returncode != 0:
+            die(f"the diff does not apply to a clean copy of {base[:12]}: {ap_.stderr.decode(errors='replace')[:300]}",
+                f"see {out / 'diff.patch'}; nothing was applied anywhere", 2)
+    with open(out / "check.log", "wb") as log:
+        try:
+            check_rc = subprocess.run(check_cmd, cwd=check_src, env=host_env, stdout=log, stderr=subprocess.STDOUT,
+                                      timeout=a.check_timeout).returncode
+        except subprocess.TimeoutExpired:
+            check_rc = 124
+
+    # 126/127: the check command could not run at all (often a path the sandbox hides) - the harness, not the work.
+    verdict = "PASS" if check_rc == 0 else "HARNESS" if check_rc in (126, 127) else "FAIL"
+    report = {"id": run_id, "verdict": verdict, "served": served, "model_requested": model, "endpoint": a.endpoint,
+              "sandboxed": use_bwrap, "repo": str(repo), "base": base, "wall_s": wall, "agent_rc_untrusted": agent_rc,
+              "check": a.check, "check_rc": check_rc, "diff_lines": d.stdout.count(b"\n")}
+    (out / "report.json").write_text(json.dumps(report, indent=2))
+    sys.stdout.write(d.stdout.decode(errors="replace"))
+    print(f"\ndelegate {verdict} [{served}]: check rc={check_rc}, {wall} s, agent rc={agent_rc} (not trusted); "
+          f"diff: {out / 'diff.patch'}  apply with: git -C {repo} apply {out / 'diff.patch'}")
+    if verdict == "FAIL":
+        print(f"check output: {out / 'check.log'}")
+    if verdict == "HARNESS":
+        print("the check command could not run in the sandbox; a path outside the repo? pass it with --ro. "
+              "This is not a verdict on the work.")
+        return 2
+    return 0 if check_rc == 0 else 1
+
+
+def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "_inner":  # internal: runs inside the sandbox
+        return inner(sys.argv[2:])
+    ap = argparse.ArgumentParser(prog="delegate", description=__doc__ or "Delegate one coding task to a local model.",
+                                 epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status", help="on/off, pinned model, what the endpoint serves now")
+    sub.add_parser("on", help="switch local delegation on")
+    off = sub.add_parser("off", help="switch it off: every `do` exits 5 and the orchestrator does the task itself")
+    off.add_argument("reason", nargs="?", default="switched off")
+    ex = sub.add_parser("expect", help="pin the model id a run must find served (empty string clears the pin)")
+    ex.add_argument("model")
+    for p in sub.choices.values():
+        p.add_argument("--endpoint", default=os.environ.get("DELEGATE_URL", "http://127.0.0.1:8080"),
+                       help="the local server's base URL (env DELEGATE_URL; default http://127.0.0.1:8080)")
+    dp = sub.add_parser("do", help="run one task", formatter_class=argparse.RawDescriptionHelpFormatter, epilog=EPILOG)
+    dp.add_argument("--endpoint", default=os.environ.get("DELEGATE_URL", "http://127.0.0.1:8080"))
+    dp.add_argument("--api", choices=["anthropic", "openai"], default=os.environ.get("DELEGATE_API", "anthropic"),
+                    help="the API the agent CLI speaks (Claude Code: anthropic). Sets the matching *_BASE_URL variables")
+    dp.add_argument("--model", default=os.environ.get("DELEGATE_MODEL"),
+                    help="model id to request (default: the first id the server reports)")
+    dp.add_argument("--repo", required=True, help="git repository; its committed HEAD is what the model sees")
+    dp.add_argument("--check", required=True, help="shell command whose exit code decides PASS (0) or FAIL")
+    dp.add_argument("--agent", help="agent command; {prompt} and {model} are substituted (default: Claude Code)")
+    dp.add_argument("--id", help="run name (default: a timestamp); output goes to $DELEGATE_OUT/<id>")
+    dp.add_argument("--timeout", type=int, default=900, help="agent time limit in seconds (default 900)")
+    dp.add_argument("--check-timeout", type=int, default=600)
+    dp.add_argument("--ro", action="append", default=[], metavar="PATH",
+                    help="extra path to show read-only inside the sandbox (e.g. a tool under your home), repeatable")
+    dp.add_argument("--no-sandbox", action="store_true", help="do not use bwrap even if present")
+    dp.add_argument("--allow-unsandboxed", action="store_true", help="accept running the model with your permissions")
+    dp.add_argument("task", nargs="*", help="the task, after --")
+    a = ap.parse_args()
+
+    if a.cmd == "do":
+        a.task = " ".join(a.task).strip()
+        return do(a)
+    st = load_state()
+    if a.cmd == "on":
+        st.update(enabled=True, off_reason="")
+        save_state(st)
+        print("delegate: ON")
+    elif a.cmd == "off":
+        st.update(enabled=False, off_reason=a.reason)
+        save_state(st)
+        print(f"delegate: OFF ({a.reason}); every `do` now exits 5 and the orchestrator does the task itself")
+    elif a.cmd == "expect":
+        st["expected_model"] = a.model
+        save_state(st)
+        print(f"delegate: expected model pinned to '{a.model}'" if a.model else "delegate: pin cleared")
+    else:
+        print(f"delegate:       {'ON' if st.get('enabled', True) else 'OFF (' + st.get('off_reason', '') + ')'}")
+        print(f"expected model: {st.get('expected_model') or 'none pinned (any model accepted, and recorded)'}")
+        try:
+            print(f"serving now:    {'; '.join(describe(m) for m in served_models(a.endpoint, os.environ.get('DELEGATE_API_KEY')))}")
+        except (OSError, ValueError) as e:
+            print(f"serving now:    unavailable at {a.endpoint} ({e})")
+        print(f"sandbox:        {'bwrap found' if shutil.which('bwrap') else 'bwrap NOT found: runs need --allow-unsandboxed'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

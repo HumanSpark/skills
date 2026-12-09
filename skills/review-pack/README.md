@@ -6,7 +6,7 @@ Full guide, examples and a copy-to-install version: https://humanspark.ai/review
 
 ## Install
 
-This folder is the whole skill: `SKILL.md`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
+This folder is the whole skill: `SKILL.md` and `scripts/`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
 
 ## Licence
 
