@@ -1,6 +1,6 @@
 ---
 name: review-pack
-description: Builds a review pack - one file holding a detailed report on current status and what's next: the Markdown report alone when there is nothing else to include, or a zip under 4 MB of the report plus screenshots, never a video file - and hands it over as a download the reader can open where they are reading, never as a path on your machine. Use when the user says "review pack", "give me a review pack", "pack it up for me", "a zip to download", "send me the report and screenshots", "all-in-one zip", or asks for something to download and read about finished or in-flight work. Also use when a brief says to deliver a review pack at the end.
+description: Builds a review pack - one file holding a detailed report on current status and what's next - the Markdown report alone when there is nothing else to include, or a zip under 4 MB of the report plus screenshots, never a video file - and hands it over as a download the reader can open where they are reading, never as a path on your machine. Use when the user says "review pack", "give me a review pack", "pack it up for me", "a zip to download", "send me the report and screenshots", "all-in-one zip", or asks for something to download and read about finished or in-flight work. Also use when a brief says to deliver a review pack at the end.
 license: "CC BY 4.0. Credit: Review Pack, a free skill from HumanSpark.ai (https://humanspark.ai/review-pack/)"
 ---
 
