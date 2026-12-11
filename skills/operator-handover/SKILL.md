@@ -200,6 +200,16 @@ approval.
   command. A newly proposed script should only go there once approval is bound to its content, host
   and account, so a material change invalidates it.
 
+**Copy, check, run.** A sha check makes a writable directory such as `/tmp` acceptable as the
+SOURCE of a script, never as the place root runs it from: checking and running are two steps on
+one path, and the file can be swapped between them. So copy it into a root-only location
+(`sudo install -o root -g root -m 0700 <source> /root/task.sh`), check the COPY against the
+approved full sha256 with `sha256sum --check`, then run the copy. It is complete only when
+everything root executes is covered (a parent that runs other files as root verifies a reviewed
+hash list for all of them first), and when the hash comes from the review, not from the agent
+that wrote the script. For anything that recurs, prefer an installed, root-owned tool reviewed
+once over a fresh script each time.
+
 **(a) A short private one-off.** Show the script inline, then hand over two commands. The operator
 runs the first, pastes the script, and presses Ctrl-D:
 
