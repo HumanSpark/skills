@@ -1,6 +1,6 @@
 # Operator Handover
 
-Decides whether a command should be handed to a human at all, and packages the ones that must be. First rule - if you can run it yourself, run it; hand over only what you genuinely cannot (sudo, a credential you lack, another machine, physical access, a human judgement). An irreversible action you can perform is a permission request, not a handover. For what survives that gate - absolute paths always, host and account named, one command per block, one idempotent script with phase subcommands instead of paste-blocks, tested as the account that will run it. Use whenever you are about to write a command for someone else to run, even one.
+Decides whether a command should be handed to a human at all, and packages the ones that must be. First rule - if you can run it yourself, run it; hand over only what you genuinely cannot (sudo, a credential you lack, another machine, physical access, a human judgement). An irreversible action you can perform is a permission request, not a handover. For what survives that gate - absolute paths always, host and account named, one command per block, one idempotent script with phase subcommands instead of paste-blocks, run from a private copy the operator controls (never a fixed name in /tmp), tested as the account that will run it. Use whenever you are about to write a command for someone else to run, even one.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/operator-handover/
 

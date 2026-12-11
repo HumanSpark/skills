@@ -1,6 +1,6 @@
 ---
 name: operator-handover
-description: Decides whether a command should be handed to a human at all, and packages the ones that must be. First rule - if you can run it yourself, run it; hand over only what you genuinely cannot (sudo, a credential you lack, another machine, physical access, a human judgement). An irreversible action you can perform is a permission request, not a handover. For what survives that gate - absolute paths always, host and account named, one command per block, one idempotent script with phase subcommands instead of paste-blocks, tested as the account that will run it. Use whenever you are about to write a command for someone else to run, even one.
+description: Decides whether a command should be handed to a human at all, and packages the ones that must be. First rule - if you can run it yourself, run it; hand over only what you genuinely cannot (sudo, a credential you lack, another machine, physical access, a human judgement). An irreversible action you can perform is a permission request, not a handover. For what survives that gate - absolute paths always, host and account named, one command per block, one idempotent script with phase subcommands instead of paste-blocks, run from a private copy the operator controls (never a fixed name in /tmp), tested as the account that will run it. Use whenever you are about to write a command for someone else to run, even one.
 license: "CC BY 4.0. Credit: Operator Handover, a free skill from HumanSpark.ai (https://humanspark.ai/operator-handover/)"
 ---
 
@@ -144,11 +144,15 @@ middle of an operator run, a "new version available" banner looks like an instru
 ## The rule: one script, phase subcommands
 
 For anything past a couple of commands, or with ordering, pause points or an abort path, do not emit
-paste-blocks. Write an idempotent script and hand back exactly one command:
+paste-blocks. Write an idempotent script, show its full content inline, and hand back exactly one
+command per phase, run from a private copy the operator saved (see "Three roles" below):
 
 ```bash
-sudo bash /tmp/task-cutover.sh flip
+sudo bash /root/task-cutover.sh flip
 ```
+
+**Prefer an existing, reviewed admin command** where one already does the job. A fresh script is new
+code for root to run; an installed tool was reviewed when it was installed.
 
 1. **One script, phase subcommands.** Pause points become phases (`prepare` / `flip` / `rollback` /
    `status`) in one file, so each operator action is a single argument change - and the abort path
@@ -160,17 +164,80 @@ sudo bash /tmp/task-cutover.sh flip
    messages that name the remedy. Run `bash -n` on it before handing it over.
 4. **Shell-proof.** A `bash script.sh` invocation is immune to the operator's interactive shell,
    which paste-blocks are not.
-5. **Root-run scripts stay reviewable and unhijackable.** A script run as root out of a
-   world-writable `/tmp` is an escalation path on any shared machine: another account that
-   pre-creates or predicts the path gets its code run as root. Create the file mode `0700`, owned by
-   the operator (or in a directory only they can write), and show its contents inline so they can
-   read it before running it.
+5. **Root runs only bytes the operator approved, from a copy only they control.** Never a fixed
+   name in `/tmp`: on a shared machine another account can pre-create or predict it and get its own
+   code run as root. The script stays private (`0700`, owned by root or the operator), and any
+   scratch space is made fresh with `mktemp -d` for that run.
 6. **`cd /` right after the root check.** The operator usually invokes from their own home, which a
    service account often cannot enter. `runuser` then fails loudly and `sudo -u` silently leaves the
    child in an unreadable directory. After `cd /`, keep every path in the script absolute.
 
-A single self-contained command (`sudo bash /tmp/task.sh status`, one `systemctl status`) may be
+A single self-contained command (`sudo bash /root/task.sh status`, one `systemctl status`) may be
 given bare - but Rule 0 still binds it. The bare one-liner is where Rule 0 was learned.
+
+## Three roles, and which bytes run
+
+Every privileged handover has three parts, and naming them stops one being mistaken for another:
+
+1. **Who PROPOSES the bytes** - usually you, the agent.
+2. **Who APPROVES them** - the operator, by reading them.
+3. **WHICH BYTES RUN** - what root actually executes.
+
+Approval is only worth something if (3) is exactly what (2) read. Saving a reviewed copy does not
+make the operator its author; its only value is that the proposing account cannot change it after
+approval.
+
+- **Short one-off:** put the content inline, and have the operator save it into a location only they
+  control. The bytes they read are the bytes that run.
+- **A file that stays under your control after review** (too long to paste) is pinned to a full
+  sha256 of the independently approved version - not a digest you printed next to it yourself,
+  which only pins whatever you wrote.
+- **The parent stays private.** Dropping privilege (`runuser -u <account>`) starts a child as that
+  account; it needs its own child and the files it opens, never the parent. No shared handover
+  directory. Grant the account access only to the one input it reads.
+- **No fixed `/tmp` names, anywhere.** Staging is `mktemp -d`, made by the privileged process.
+- **Recurring privileged work** goes on your durable list (Rule 7) as an installed, root-owned
+  command. A newly proposed script should only go there once approval is bound to its content, host
+  and account, so a material change invalidates it.
+
+**(a) A short private one-off.** Show the script inline, then hand over two commands. The operator
+runs the first, pastes the script, and presses Ctrl-D:
+
+```bash
+sudo sh -c 'umask 077; cat > /root/fix-timer.sh'
+```
+
+```bash
+sudo bash /root/fix-timer.sh apply
+```
+
+For anything past about five lines, state the script's full sha256 alongside it, and have the
+operator check the saved copy with `sudo sha256sum /root/fix-timer.sh` between the two commands. A
+very short script can be read back with `sudo cat` instead. Their reading of the content is still
+the main control; the read-back only catches paste corruption, never a bad script.
+
+**(b) A private parent that drops to a service account's helper.** Root does one root-only step,
+then the work belongs to the account, run as itself, reading one input root prepared:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+[ "$(id -u)" -eq 0 ] || { echo "FAIL: run with sudo" >&2; exit 2; }
+cd /
+install -d -o root -g root -m 0755 /srv/reports
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+printf '%s\n' "/srv/reports" > "$stage/target"
+chown appuser "$stage" "$stage/target"
+runuser -u appuser -- /opt/app/bin/publish --target-file "$stage/target"
+```
+
+The operator saves it as in (a). The account never sees the parent, and no shared directory exists.
+
+**(c) A recurring installed operation.** The work is already an installed, root-owned command
+(`/usr/local/sbin/app-release`), so there is nothing to propose: hand over the invocation, put it on
+the durable list with a check that fails until the work is done, and let what runs be the file that
+was reviewed when it was installed.
 
 ## Rule 6: a handover must survive to the end of the session
 
