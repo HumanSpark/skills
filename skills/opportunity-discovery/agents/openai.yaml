@@ -1,0 +1,4 @@
+interface:
+  display_name: "Opportunity Discovery"
+  short_description: "Explore AI-enabled business opportunities together"
+  default_prompt: "Let's do an opportunity discovery conversation about my business."

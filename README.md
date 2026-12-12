@@ -33,6 +33,7 @@ Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a pla
 | [Review pack](skills/review-pack/) | [https://humanspark.ai/review-pack/](https://humanspark.ai/review-pack/) |
 | [Operator Handover](skills/operator-handover/) | [https://humanspark.ai/operator-handover/](https://humanspark.ai/operator-handover/) |
 | [AI Delegation](skills/ai-delegation/) | [https://humanspark.ai/ai-delegation/](https://humanspark.ai/ai-delegation/) |
+| [Opportunity Discovery Conversation](skills/opportunity-discovery/) | [https://humanspark.ai/opportunity-discovery/](https://humanspark.ai/opportunity-discovery/) |
 
 More about these skills: https://humanspark.ai/resources/#skills
 
