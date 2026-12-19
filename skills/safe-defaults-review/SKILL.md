@@ -1,6 +1,6 @@
 ---
 name: safe-defaults-review
-description: The four-question review to run on any default value - what it is, its worst silent failure, why it is safe, and the loud escape hatch - and where to record the answers. Use when adding or changing a command-line flag default, a configuration default, or a function parameter default, or when auditing existing defaults in a security or correctness pass.
+description: "The four-question review for any default value (what it is, its worst silent failure, why it is safe, the loud escape hatch). Use when adding or changing a flag, config or parameter default, or auditing defaults."
 license: "CC BY 4.0. Credit: Safe Defaults Review, a free skill from HumanSpark.ai (https://humanspark.ai/safe-defaults-review/)"
 ---
 

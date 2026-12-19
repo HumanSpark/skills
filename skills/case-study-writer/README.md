@@ -1,12 +1,12 @@
 # Case Study Writer
 
-Drafts case studies from interviews. Keeps client claims accurate, flags missing proof, avoids invented results. Use whenever you need to shape an interview into a case study, write a client success story, or turn a testimonial into a structured narrative.
+Drafts a case study from an interview, keeping client claims accurate and flagging missing proof. Use to turn an interview or testimonial into a client success story. Never invents results.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/case-study-writer/
 
 ## Install
 
-This folder is the whole skill: `SKILL.md`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
+This folder is the whole skill: `SKILL.md` and `trigger-tests.md`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
 
 ## Licence
 

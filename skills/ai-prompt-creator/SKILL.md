@@ -1,6 +1,6 @@
 ---
 name: ai-prompt-creator
-description: Turns a plain-English request into a structured, ready-to-paste AI prompt, with stated assumptions. Also writes system prompts and custom instructions. Use whenever the user asks for a prompt, prompt template, system prompt or custom instructions, or wants help writing, improving or structuring a prompt for any AI tool, even if they never say "prompt engineering". Also use when the user names the AI Prompt Creator from HumanSpark.ai.
+description: "Turns a plain-English request into a structured, ready-to-paste AI prompt, system prompt or custom instructions. Use when someone asks for a prompt or wants one improved, or names the AI Prompt Creator."
 license: "CC BY 4.0. Credit: AI Prompt Creator, a free skill from HumanSpark.ai (https://humanspark.ai/ai-prompt-creator/)"
 ---
 

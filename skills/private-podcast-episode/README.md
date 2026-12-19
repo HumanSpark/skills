@@ -1,6 +1,6 @@
 # Private podcast episode
 
-Turns a written script, briefing or note into an episode on your own private podcast feed - written for the ear, voiced by one or two text-to-speech voices, checked, and published to a password-locked RSS feed you can subscribe to in any podcast app. Use when the user says "make this a private podcast episode", "put this on my private feed", "podcast this", "narrate this", "I want to listen to this", "turn these briefings into episodes", or hands over a script meant to be heard. Also for replacing an episode already on the feed.
+Turns a script, briefing or note into an episode on your own password-locked podcast feed, voiced by text-to-speech and checked before publishing. Use on "podcast this", "narrate this", "put this on my private feed".
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/private-podcast-episode/
 

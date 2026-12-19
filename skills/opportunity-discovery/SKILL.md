@@ -1,6 +1,6 @@
 ---
 name: opportunity-discovery
-description: Facilitate an adaptive, collaborative AI Opportunity Discovery Conversation for a business leader. Use when someone says "let's do an opportunity conversation", "run an opportunity discovery interview", "help me discover AI opportunities for my business", or asks to resume such a session, revisit a rejected opportunity, or run a quarterly AI opportunity review. Connect real business examples and ambitions with emerging capabilities, contribute concrete candidate ideas proactively, and identify practical experiments and decisions. Not a generic productivity audit, implementation plan or scripted questionnaire.
+description: "Facilitates an AI Opportunity Discovery Conversation with a business leader and turns it into practical experiments and next steps. Use on \"let's do an opportunity conversation\" or \"help me find AI opportunities\"."
 license: "CC BY 4.0. Credit: Opportunity Discovery, a free skill from HumanSpark.ai (https://humanspark.ai/opportunity-discovery/)"
 ---
 

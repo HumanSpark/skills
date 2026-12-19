@@ -1,6 +1,6 @@
 ---
 name: proposal-craft
-description: Rules for writing or editing any document that goes out under your name - proposals, engagement letters, pitch decks, client reports, whitepapers - in B2B professional services (consulting, agencies, training, advisory), where a proposal follows a sales or discovery call. Covers the shape of a proposal that confirms a conversation (what we agreed, three cumulative options with a recommendation, fixed fees, a guarantee, one next step), how to handle names of decision-makers versus names in the findings, the knock-on check when a role or contact changes, writing up completed work at full size, and the hard rule that prose the user supplies is transcribed, not edited. Use before drafting a proposal, before changing a single word of client-facing copy, and when moving a supplied draft onto a template.
+description: "Rules for any B2B document going out under your name: proposal shape, three options, fixed fees, and supplied prose transcribed, never edited. Use before drafting or changing client-facing copy. Not for the final check (use publication-bar)."
 license: "CC BY 4.0. Credit: Proposal Craft, a free skill from HumanSpark.ai (https://humanspark.ai/proposal-craft/)"
 ---
 

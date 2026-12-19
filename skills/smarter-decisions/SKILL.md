@@ -1,6 +1,6 @@
 ---
 name: smarter-decisions
-description: Guides business leaders through structured decision-making with frameworks chosen by decision type. Asks clarifying questions before prescribing, pushes for bolder options, challenges assumptions, and ends in an action plan. Use this skill whenever the user faces a significant business choice, says "I'm stuck on a decision", "help me choose", "what should I do", names a decision fork ("hiring or outsourcing"), or asks about decision frameworks.
+description: "Guides a business leader through a significant decision with a framework chosen by decision type, challenges assumptions and ends in an action plan. Use on \"I'm stuck on a decision\", \"help me choose\", \"what should I do\"."
 license: "CC BY 4.0. Credit: Smarter Decisions, a free skill from HumanSpark.ai (https://humanspark.ai/smarter-decisions/)"
 ---
 

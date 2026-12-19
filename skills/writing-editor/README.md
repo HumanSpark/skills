@@ -1,6 +1,6 @@
 # Writing Editor
 
-Edits a draft so it sounds like a person wrote it - strips AI tells, tightens the rhythm, and keeps the author's meaning and register - then shows exactly what changed and why. Comes with a short starter rule set you can replace with your own voice notes. Use when the user asks to edit, tighten or proofread writing, "strip the AI out of this", "make this sound human", "does this sound like me", or wants a style check on a blog post, email, LinkedIn post or report.
+Edits a draft so it sounds like a person wrote it: strips AI tells, keeps meaning and register, shows what changed. Use to edit, tighten or proofread, or on "strip the AI out of this", "does this sound like me". Not for fact-checking (use source-checker).
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/writing-editor/
 

@@ -1,6 +1,6 @@
 ---
 name: text-shortener
-description: Trims text to 90% while keeping meaning, tone and style intact. Hit a target character, word or platform limit and keep every fact, number and call to action. Use for LinkedIn posts, email over the limit, proposals, or any text that needs to shrink.
+description: "Trims text to a target length while keeping meaning, tone, facts, numbers and calls to action. Use for a LinkedIn post, an email over the limit, or any text that needs to fit a character or word count."
 license: "CC BY 4.0. Credit: Text Shortener, a free skill from HumanSpark.ai (https://humanspark.ai/text-shortener/)"
 ---
 

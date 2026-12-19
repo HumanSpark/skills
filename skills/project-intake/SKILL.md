@@ -1,6 +1,6 @@
 ---
 name: project-intake
-description: A structured interview that turns an idea for a feature or project into a clear spec - goal, scope, acceptance criteria, design decisions and constraints - before any building starts. Scales the interview to the size of the job. Use when planning a new feature or project, writing a spec, running an intake interview, or when the user says "plan this", "spec this out", "new feature" or "interview me about this".
+description: "Runs a structured interview that turns a feature or project idea into a clear spec (goal, scope, acceptance criteria, constraints) before building starts. Use on \"plan this\", \"spec this out\", \"interview me about this\"."
 license: "CC BY 4.0. Credit: Project Intake, a free skill from HumanSpark.ai (https://humanspark.ai/project-intake/)"
 ---
 

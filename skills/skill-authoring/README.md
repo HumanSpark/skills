@@ -1,6 +1,6 @@
 # Skill Authoring
 
-How to write an AI skill so it actually activates - description phrasing, trigger words, testing activation with real prompts, and standard vocabulary. Use when creating a new skill, editing an existing SKILL.md, or working out why a skill is not firing when it should.
+How to write a skill that triggers reliably and stays lean: description rules, size, references, success criteria, trigger tests. Use when creating or editing a SKILL.md, or when a skill is not firing when it should.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/skill-authoring/
 

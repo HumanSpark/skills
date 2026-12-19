@@ -1,6 +1,6 @@
 ---
 name: publication-bar
-description: The quality bar for anything published under your name - a whitepaper, book, proposal, client report, deck or one-pager - with ten criteria and the check that proves each one. Use before calling a document ready, finished, publish-ready or "good to go", before sending a build to someone for sign-off, and when the user says "does it meet the bar", "is this ready", "partner-ready", "would a partner be embarrassed by this", "does this look professional", "what's left before we publish" or "what else should we check". Use it even when only one part (layout, writing, facts) is being worked on, so the other parts are not silently skipped.
+description: "The quality bar for anything published under your name, with ten criteria and the check that proves each one. Use before calling a document ready, or on \"does it meet the bar\", \"is this ready\". Not for fact checks alone (use source-checker)."
 license: "CC BY 4.0. Credit: The Publication Bar, a free skill from HumanSpark.ai (https://humanspark.ai/publication-bar/)"
 ---
 

@@ -1,12 +1,12 @@
 # Smarter Decisions
 
-Guides business leaders through structured decision-making with frameworks chosen by decision type. Asks clarifying questions before prescribing, pushes for bolder options, challenges assumptions, and ends in an action plan. Use this skill whenever the user faces a significant business choice, says "I'm stuck on a decision", "help me choose", "what should I do", names a decision fork ("hiring or outsourcing"), or asks about decision frameworks.
+Guides a business leader through a significant decision with a framework chosen by decision type, challenges assumptions and ends in an action plan. Use on "I'm stuck on a decision", "help me choose", "what should I do".
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/smarter-decisions/
 
 ## Install
 
-This folder is the whole skill: `SKILL.md` and the `references/` folder. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
+This folder is the whole skill: `SKILL.md`, `references/` and `trigger-tests.md`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
 
 ## Licence
 

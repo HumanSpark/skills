@@ -1,6 +1,6 @@
 ---
 name: tmux-session-control
-description: Drives other live Claude Code sessions through tmux safely - reconnecting an MCP server, running a slash command, or checking what a session is doing - without typing over someone's unsent message or interrupting work in progress. Use when the user says "reconnect the MCP in all my sessions", "update all open sessions", "they're all in tmux, can you do it", "run /mcp everywhere" or "send /compact to that session", after changing an MCP server's code (each running session keeps the version it started with until reconnected), and before any tmux send-keys into a pane that runs Claude Code.
+description: "Types into other live Claude Code sessions through tmux without clobbering an unsent message: /mcp, slash commands, checking state. Use on \"reconnect the MCP in all my sessions\", \"send /compact to that session\", and before any send-keys."
 license: "CC BY 4.0. Credit: tmux Session Control, a free skill from HumanSpark.ai (https://humanspark.ai/tmux-session-control/)"
 ---
 

@@ -1,6 +1,6 @@
 # AI Delegation
 
-AI Delegation - combine a frontier model's judgement with cheaper or locally owned compute. The frontier model decides what to do, writes the spec and verifies the result; a smaller worker (a model on your own hardware, or a cheaper subagent) does the bounded, checkable part. Use whenever you are about to write or change code with a checkable result - a fix, a small feature, tests, a refactor, a script - and when the user says "delegate it", "hand it off", "let the local model do it", "use the cheaper model", "save usage", "turn delegation off/on", or "is delegation on".
+Pairs a frontier model's judgement with cheaper or local compute: the frontier model specs and verifies, a smaller worker does the bounded, checkable part. Use before writing a fix, test, refactor or script, or on "delegate it", "use the cheaper model".
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/ai-delegation/
 

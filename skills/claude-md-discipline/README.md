@@ -1,6 +1,6 @@
 # CLAUDE.md Discipline
 
-Token budgets, context tiers and edit types for CLAUDE.md and .claude/rules/ files - what belongs always-loaded, what moves to on-demand skills or docs, and what gets archived. Use when creating or editing any CLAUDE.md, adding a rules file, deciding whether something belongs in CLAUDE.md at all, recording a finished phase or a new gotcha, or when a CLAUDE.md is over its token budget.
+Token budgets, context tiers and edit rules for CLAUDE.md and .claude/rules/ files: what stays always-loaded and what moves out. Use when creating or editing one. Not for shrinking a bloated file (use claude-md-slim).
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/claude-md-discipline/
 

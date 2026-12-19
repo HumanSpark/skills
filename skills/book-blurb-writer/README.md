@@ -1,12 +1,12 @@
 # Book Blurb Writer
 
-Writes back cover copy, an Amazon description or a short blurb that sells a book. Interviews you for the five things a blurb must carry - reader, problem, transformation, angle, authority - then writes to the format's constraints and job. Never invents endorsements, reviews or credentials. Use whenever you need a book description, back cover copy, short blurb, or ebook description.
+Writes back cover copy, an Amazon description or a short book blurb after an interview on reader, problem, transformation, angle and authority. Never invents endorsements. Use whenever a book needs a description or blurb.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/book-blurb-writer/
 
 ## Install
 
-This folder is the whole skill: `SKILL.md`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
+This folder is the whole skill: `SKILL.md` and `trigger-tests.md`. See the [main README](../../README.md) for install steps in Claude, Claude Code and other assistants.
 
 ## Licence
 

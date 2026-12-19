@@ -1,6 +1,6 @@
 # Three-Voice Review
 
-Reviews a proposal, pitch deck or other document that is about to go out, through three senior personas - a senior partner at one of the Big Four (will it survive a procurement committee?), a hard-nosed veteran consultant who has seen it all (conviction, outcomes, fees, language), and a senior graphic designer (typography and layout, from the rendered pages). Returns findings per voice, a consensus table with severities, where the voices disagree, and the borderline calls for you to make. Use when the user says "review my proposal", "second opinion on this document", "is this ready to send", "what would a senior consultant say about this", or "go over this with fresh eyes".
+Reviews a proposal, deck or document through three senior personas (Big Four partner, veteran consultant, graphic designer) and returns a consensus table. Use on "review my proposal", "second opinion", "is this ready to send".
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/three-voice-review/
 

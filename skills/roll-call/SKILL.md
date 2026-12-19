@@ -1,6 +1,6 @@
 ---
 name: roll-call
-description: Run a roll call - ask every open Claude Code session what it is doing, whether it is blocked and what it needs from the user, then compile one short ranked report - what needs a decision, what happens if it waits, where to act. Use whenever the user says "roll call", "rollcall", "status round", "stand-up", "check in with all my sessions", "what are my sessions doing", "what needs me", "who is blocked", "what did I miss", "catch me up across projects", "quick roll call", "anyone stuck", "is anything waiting on me", "who is waiting on me", or comes back after time away and has lost track of several sessions. Two depths - a quick look that reads session state without messaging anyone, and the full round. Also use on a schedule when asked for a daily roll call.
+description: "Asks every open Claude Code session what it is doing and what it needs, then compiles one ranked report of what needs a decision. Use on \"roll call\", \"what needs me\", \"who is blocked\", \"catch me up across projects\"."
 license: "CC BY 4.0. Credit: Roll Call, a free skill from HumanSpark.ai (https://humanspark.ai/roll-call/)"
 ---
 

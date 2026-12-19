@@ -1,6 +1,6 @@
 ---
 name: comparison-integrity
-description: How to run an honest comparison, benchmark, bake-off or selection between several options - name the axis, count the options truthfully, and try the candidates cheaply before building anything. Use when comparing options, benchmarking engines or models, evaluating alternatives, choosing between libraries or providers, or when a request says "compare X approaches", "which of these is best" or "evaluate these options". Also use before adopting a new tool, model or dependency where several candidates exist and most will lose.
+description: "Runs an honest comparison, benchmark or bake-off: names the axis, counts the options truthfully, tries candidates cheaply before building. Use when comparing models, tools, libraries or providers, or on \"which of these is best\"."
 license: "CC BY 4.0. Credit: Comparison Integrity, a free skill from HumanSpark.ai (https://humanspark.ai/comparison-integrity/)"
 ---
 
