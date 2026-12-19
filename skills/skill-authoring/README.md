@@ -1,6 +1,6 @@
 # Skill Authoring
 
-How to write a skill that triggers reliably and stays lean: description rules, size, references, success criteria, trigger tests. Use when creating or editing a SKILL.md, or when a skill is not firing when it should.
+Creates or improves an AI skill from a recurring task, correction or procedure. Use to write or edit a SKILL.md, or to find out why a skill is skipped. Leave one-off prompts to AI Prompt Creator.
 
 Full guide, examples and a copy-to-install version: https://humanspark.ai/skill-authoring/
 
