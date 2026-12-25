@@ -1,6 +1,21 @@
 # HumanSpark AI skills
 
-Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a plain-text instruction file you can read in full before you install it.
+Free AI skills from [HumanSpark.ai](https://humanspark.ai/). Each skill is a set of written instructions for your AI assistant. You can borrow an idea, adapt the instructions or use the whole skill.
+
+## Before you use one of these skills
+
+There's an inherent danger in giving your AI assistant instructions written by somebody else. If your assistant can read your files and send emails, a malicious skill could ask it to email a confidential document to someone outside your business.
+
+Find out what your assistant has access to. Read what the skill asks it to do. If you don't understand a step, ask someone technical to check it first. That advice applies to these skills too.
+
+[What to check before you install](https://humanspark.ai/skills/#before-you-install)
+
+These skills also include a small program. Ask someone technical to check it before you use it.
+
+- [Review pack](skills/review-pack/): `scripts/build_pack.py`
+- [AI Delegation](skills/ai-delegation/): `delegate`
+
+## The skills
 
 | Skill | Guide |
 |---|---|
